@@ -1,0 +1,20 @@
+{
+ "name": "Masaala Chai Studios",
+ "short_name": "Masaala Chai",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#110b07",
+ "theme_color": "#110b07",
+ "icons": [
+  {
+   "src": "/assets/img/avatar_256.png",
+   "sizes": "256x256",
+   "type": "image/png"
+  },
+  {
+   "src": "/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
