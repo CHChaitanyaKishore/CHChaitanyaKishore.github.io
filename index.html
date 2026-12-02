@@ -1,16 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masaala Chai Studios</title>
 <meta name="description" content="Masaala Chai Studios is an independent game studio from India, brewing The Last Atlas, a 2.5D mystery-adventure. Free prologue on itch.io.">
-<meta name="theme-color" content="#110b07">
+<meta name="theme-color" content="#1b1830">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ebgaramond.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/caveat.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<script>(function(h){try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(sessionStorage.getItem('veil')==='1'){sessionStorage.removeItem('veil');if(!r)h.classList.add('from-veil');}else if(h.dataset.page==='home'&&!r&&!sessionStorage.getItem('brewed')){h.classList.add('first');}}catch(e){}h.classList.add('js');})(document.documentElement);</script>
+<noscript><style>[data-reveal],[data-wipe]{opacity:1;transform:none;clip-path:none}.dawn .display .line>span{transform:none}.dawn .lead,.dawn .actions{opacity:1;transform:none}[data-draw] path{stroke-dashoffset:0}</style></noscript>
 <script src="assets/js/site.js" defer></script>
 <!-- seo -->
 <link rel="canonical" href="https://masaalachaistudios.me/">
@@ -33,16 +36,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://masaalachaistudios.me/#studio", "name": "Masaala Chai Studios", "url": "https://masaalachaistudios.me/", "logo": "https://masaalachaistudios.me/assets/img/avatar_256.png", "image": "https://masaalachaistudios.me/assets/img/avatar_256.png", "description": "A small independent game studio from India, making The Last Atlas.", "sameAs": ["https://www.youtube.com/@masaalachaistudios", "https://masaala-chai-studio.itch.io", "https://ko-fi.com/masaalachai"], "address": {"@type": "PostalAddress", "addressCountry": "IN"}}, {"@type": "WebSite", "@id": "https://masaalachaistudios.me/#site", "name": "Masaala Chai Studios", "url": "https://masaalachaistudios.me/", "publisher": {"@id": "https://masaalachaistudios.me/#studio"}, "inLanguage": "en"}]}</script>
 <!-- /seo -->
 </head>
-<body>
+<body data-root="" data-sound="wind:0.32,lark:0.16">
 <a class="skip" href="#main">Skip to content</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
     <filter id="steamBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
-    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7a3a1d"/><stop offset=".35" stop-color="#b8653a"/><stop offset=".6" stop-color="#c9774a"/><stop offset="1" stop-color="#6e3318"/>
-    </linearGradient>
-    <radialGradient id="chaiTop" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d9ac7a"/><stop offset="1" stop-color="#a87045"/></radialGradient>
+    <linearGradient id="clayG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3a1d"/><stop offset=".35" stop-color="#b8653a"/><stop offset=".6" stop-color="#c9774a"/><stop offset="1" stop-color="#6e3318"/></linearGradient>
+    <radialGradient id="chaiTop" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#dcb07e"/><stop offset="1" stop-color="#a87045"/></radialGradient>
     <symbol id="kulhad" viewBox="0 0 200 250">
       <g class="steam" transform="translate(0 6)" filter="url(#steamBlur)">
         <path d="M78 86 C 58 64, 98 52, 80 30 S 92 6, 86 -2"/>
@@ -50,7 +52,7 @@
         <path d="M124 88 C 140 70, 116 56, 130 38 S 122 14, 128 6"/>
       </g>
       <ellipse cx="100" cy="98" rx="80" ry="15" fill="#5c2a12"/>
-      <path d="M20 98 L180 98 L162 228 Q100 244 38 228 Z" fill="url(#clay)"/>
+      <path d="M20 98 L180 98 L162 228 Q100 244 38 228 Z" fill="url(#clayG)"/>
       <path d="M20 98 L180 98 L176 120 Q100 134 24 120 Z" fill="#000" opacity=".12"/>
       <ellipse cx="100" cy="100" rx="70" ry="10.5" fill="url(#chaiTop)"/>
       <ellipse cx="100" cy="98" rx="80" ry="15" fill="none" stroke="#e39a6b" stroke-width="3" opacity=".85"/>
@@ -61,201 +63,344 @@
   </defs>
 </svg>
 
+<div class="veil" aria-hidden="true"><i></i><i></i><i><svg viewBox="0 -10 200 260"><use href="#kulhad"/></svg></i></div>
+
+<div class="loader" aria-hidden="true">
+  <div>
+    <svg class="cup" viewBox="0 0 150 170">
+      <defs><clipPath id="loaderCup"><path d="M18 40 L132 40 L118 152 Q75 164 32 152 Z"/></clipPath></defs>
+      <g class="steam" filter="url(#steamBlur)" transform="translate(-28 -52) scale(.9)"><path d="M78 86 C 58 64, 98 52, 80 30 S 92 6, 86 -2"/><path d="M102 86 C 120 66, 88 50, 106 28 S 98 4, 104 -4"/><path d="M124 88 C 140 70, 116 56, 130 38 S 122 14, 128 6"/></g>
+      <g clip-path="url(#loaderCup)"><rect x="0" y="40" width="150" height="130" fill="#2b1a10"/><rect class="lvl" x="0" y="34" width="150" height="140" fill="#c99360"/></g>
+      <path d="M18 40 L132 40 L118 152 Q75 164 32 152 Z" fill="none" stroke="#cf7646" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="75" cy="40" rx="57" ry="9" fill="none" stroke="#e39a6b" stroke-width="3"/>
+    </svg>
+    <p>brewing <span class="pct">0%</span></p>
+    <small>MASAALA CHAI STUDIOS</small>
+  </div>
+</div>
+
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Masaala Chai Studios, home">
-      <img src="assets/img/avatar_96.png" alt="" width="42" height="42">
-      <span>Masaala Chai Studios</span>
+      <img src="assets/img/avatar_96.png" alt="" width="44" height="44">
+      <span><b>Masaala Chai Studios</b><i>games, brewed slowly</i></span>
     </a>
     <nav aria-label="Main">
       <ul class="nav">
-        <li><a href="the-last-atlas/">The Last Atlas</a></li>
-        <li><a href="press/">Press kit</a></li>
-        <li><a href="#pour">Support</a></li>
+        <li><a href="the-last-atlas/">The Last Atlas<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 22 2, 40 9, 60 5 S 88 3, 98 6"/></svg></a></li>
+        <li><a href="press/">Press kit<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 20 8, 44 2, 62 6 S 86 7, 98 4"/></svg></a></li>
+        <li><a href="#pour">Support<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 26 3, 46 8, 66 5 S 90 4, 98 6"/></svg></a></li>
+        <li><button class="sound-btn" type="button" aria-pressed="false" aria-label="Turn the sound on" data-cursor="Sound"><svg class="bars" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="2.6" height="14" rx="1.2"/><rect x="6.6" y="3" width="2.6" height="14" rx="1.2"/><rect x="11.2" y="3" width="2.6" height="14" rx="1.2"/><rect x="15.8" y="3" width="2.6" height="14" rx="1.2"/></svg></button></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <!-- dawn over misty hills: five ridges, two drifting mist bands, silver oaks and tea terraces -->
-  <section class="hills" aria-labelledby="studio-title">
+  <!-- 5:40 a.m.: the hills from the stall's counter -->
+  <section class="dawn" data-tone="dawn" data-progress aria-labelledby="studio-title">
     <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#171631"/><stop offset=".34" stop-color="#3f3152"/><stop offset=".55" stop-color="#9c5c58"/>
-          <stop offset=".68" stop-color="#e09460"/><stop offset=".8" stop-color="#f4c486"/>
-        </linearGradient>
-        <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff4d6"/><stop offset=".3" stop-color="#ffd99a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb46a" stop-opacity="0"/></radialGradient>
-        <linearGradient id="mistGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e6d6" stop-opacity="0"/><stop offset=".5" stop-color="#efe2d2" stop-opacity=".75"/><stop offset="1" stop-color="#e9dccb" stop-opacity="0"/></linearGradient>
-        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#110b07" stop-opacity="0"/><stop offset="1" stop-color="#110b07"/></linearGradient>
-        <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+        <linearGradient id="dSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15142c"/><stop offset=".28" stop-color="#2e2949"/><stop offset=".5" stop-color="#644764"/><stop offset=".64" stop-color="#b06c68"/><stop offset=".78" stop-color="#eaa874"/></linearGradient>
+        <radialGradient id="dWarm" cx="69%" cy="64%" r="58%"><stop offset="0" stop-color="#ffd08c" stop-opacity=".8"/><stop offset=".45" stop-color="#f29a63" stop-opacity=".3"/><stop offset="1" stop-color="#f29a63" stop-opacity="0"/></radialGradient>
+        <radialGradient id="dSun"><stop offset="0" stop-color="#fff6dc"/><stop offset=".22" stop-color="#ffe0a4" stop-opacity=".95"/><stop offset=".58" stop-color="#ffb36a" stop-opacity=".22"/><stop offset="1" stop-color="#ff9a50" stop-opacity="0"/></radialGradient>
+        <linearGradient id="dMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e6d8" stop-opacity="0"/><stop offset=".5" stop-color="#f1e2d2" stop-opacity=".8"/><stop offset="1" stop-color="#ead9c6" stop-opacity="0"/></linearGradient>
+        <linearGradient id="dGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120b07" stop-opacity="0"/><stop offset="1" stop-color="#120b07"/></linearGradient>
+        <filter id="dSoft" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
       </defs>
-      <rect width="1440" height="900" fill="url(#sky)"/>
-      <g class="layer" data-depth="0.05"><circle cx="1010" cy="545" r="190" fill="url(#sun)"/><circle cx="1010" cy="545" r="46" fill="#fff0cc" opacity=".9"/></g>
-      <g class="layer" data-depth="0.1">
-        <path d="M0 560 C 120 520, 220 540, 320 515 S 520 470, 640 500 S 860 540, 980 505 S 1220 470, 1440 520 L1440 900 L0 900Z" fill="#82799a" opacity=".85"/>
+      <rect width="1440" height="900" fill="url(#dSky)"/>
+      <rect class="sky-warm" width="1440" height="900" fill="url(#dWarm)"/>
+      <g fill="#fff4e0"><circle cx="140" cy="90" r="1.3" opacity=".7"/><circle cx="310" cy="160" r="1" opacity=".5"/><circle cx="520" cy="70" r="1.5" opacity=".6"/><circle cx="700" cy="140" r="1" opacity=".45"/><circle cx="880" cy="60" r="1.2" opacity=".55"/><circle cx="1080" cy="120" r="1" opacity=".4"/><circle cx="1260" cy="80" r="1.4" opacity=".6"/><circle cx="1380" cy="180" r="1" opacity=".4"/><circle cx="420" cy="230" r=".9" opacity=".35"/><circle cx="980" cy="210" r=".9" opacity=".3"/></g>
+      <g class="layer" data-depth="0.03"><g class="sun"><circle cx="1000" cy="600" r="240" fill="url(#dSun)"/><circle cx="1000" cy="600" r="44" fill="#fff1cf"/></g></g>
+      <g class="birds">
+        <g><g transform="translate(0 250)"><path d="M0 0 q9 -8 18 0 q9 -8 18 0"/><path d="M44 -20 q7 -6 14 0 q7 -6 14 0"/><path d="M76 10 q6 -5 12 0 q6 -5 12 0"/></g></g>
+        <g><g transform="translate(-260 330)"><path d="M0 0 q8 -7 16 0 q8 -7 16 0"/><path d="M36 -14 q6 -5 12 0 q6 -5 12 0"/></g></g>
+        <g><g transform="translate(-620 190)"><path d="M0 0 q7 -6 14 0 q7 -6 14 0"/></g></g>
       </g>
-      <g class="mist-band"><rect x="-120" y="505" width="1680" height="120" fill="url(#mistGrad)" opacity=".6" filter="url(#soft)"/></g>
-      <g class="layer" data-depth="0.18">
-        <path d="M0 610 C 160 570, 260 600, 380 580 S 600 540, 740 575 S 980 620, 1120 585 S 1320 560, 1440 590 L1440 900 L0 900Z" fill="#5f5f78"/>
-      </g>
-      <g class="layer" data-depth="0.3">
-        <path d="M0 668 C 140 640, 300 660, 420 645 S 660 610, 820 640 S 1080 690, 1240 655 S 1380 640, 1440 650 L1440 900 L0 900Z" fill="#424b4b"/>
-        <!-- silver oaks: the tall shade trees over the plantations -->
-        <g fill="#333d3c" stroke="#333d3c">
-          <path d="M210 662 v-70" stroke-width="3"/><ellipse cx="210" cy="590" rx="9" ry="20"/><ellipse cx="216" cy="612" rx="7" ry="12"/>
-          <path d="M246 660 v-54" stroke-width="2.5"/><ellipse cx="246" cy="604" rx="8" ry="16"/>
-          <path d="M610 640 v-64" stroke-width="3"/><ellipse cx="610" cy="574" rx="9" ry="19"/><ellipse cx="604" cy="596" rx="6" ry="11"/>
-          <path d="M642 636 v-48" stroke-width="2.4"/><ellipse cx="642" cy="586" rx="7" ry="14"/>
-          <path d="M1180 664 v-66" stroke-width="3"/><ellipse cx="1180" cy="596" rx="9" ry="19"/>
-          <path d="M1214 660 v-50" stroke-width="2.4"/><ellipse cx="1214" cy="608" rx="7" ry="14"/>
-          <path d="M1372 646 v-58" stroke-width="2.6"/><ellipse cx="1372" cy="586" rx="8" ry="17"/>
+      <g class="layer" data-depth="0.06"><path d="M0 540 C 90 510, 170 528, 260 500 S 430 452, 540 478 S 720 520, 840 492 S 1010 440, 1130 470 S 1330 500, 1440 482 L1440 900 L0 900Z" fill="#8a7d9e"/></g>
+      <g class="mist-a"><rect x="-160" y="500" width="1760" height="120" fill="url(#dMist)" opacity=".55" filter="url(#dSoft)"/></g>
+      <g class="layer" data-depth="0.14"><path d="M0 600 C 140 566, 250 590, 370 570 S 590 528, 730 562 S 960 610, 1110 574 S 1320 548, 1440 578 L1440 900 L0 900Z" fill="#665f7c"/></g>
+      <g class="layer" data-depth="0.24">
+        <path d="M0 660 C 150 632, 300 650, 430 638 S 670 602, 820 632 S 1080 684, 1240 648 S 1390 636, 1440 644 L1440 900 L0 900Z" fill="#454c55"/>
+        <g fill="#353d44" stroke="#353d44" stroke-linecap="round">
+          <path d="M214 652 v-84" stroke-width="3" fill="none"/><ellipse cx="214" cy="566" rx="10" ry="22"/><ellipse cx="221" cy="592" rx="8" ry="13"/><ellipse cx="207" cy="612" rx="6" ry="9"/>
+          <path d="M250 650 v-58" stroke-width="2.5" fill="none"/><ellipse cx="250" cy="592" rx="8" ry="16"/><ellipse cx="255" cy="612" rx="5" ry="8"/>
+          <path d="M604 628 v-68" stroke-width="3" fill="none"/><ellipse cx="604" cy="560" rx="9" ry="20"/><ellipse cx="598" cy="584" rx="7" ry="11"/>
+          <path d="M638 624 v-50" stroke-width="2.4" fill="none"/><ellipse cx="638" cy="574" rx="7" ry="14"/>
+          <path d="M1176 656 v-70" stroke-width="3" fill="none"/><ellipse cx="1176" cy="586" rx="9" ry="20"/><ellipse cx="1183" cy="610" rx="6" ry="10"/>
+          <path d="M1212 652 v-52" stroke-width="2.4" fill="none"/><ellipse cx="1212" cy="600" rx="7" ry="14"/>
+          <path d="M1370 640 v-60" stroke-width="2.6" fill="none"/><ellipse cx="1370" cy="580" rx="8" ry="17"/>
         </g>
       </g>
-      <g class="mist-band slow"><rect x="-140" y="630" width="1720" height="130" fill="url(#mistGrad)" opacity=".45" filter="url(#soft)"/></g>
-      <g class="layer" data-depth="0.45">
-        <path d="M0 735 C 180 700, 340 725, 500 710 S 760 680, 920 712 S 1180 750, 1440 715 L1440 900 L0 900Z" fill="#2b3829"/>
-        <!-- tea terraces: rows of bushes along the slope -->
-        <g fill="none" stroke="#3f5a3a" stroke-linecap="round" stroke-width="7" stroke-dasharray="1 11" opacity=".85">
-          <path d="M0 758 C 180 724, 340 748, 500 734 S 760 704, 920 736 S 1180 774, 1440 739"/>
-          <path d="M0 782 C 180 750, 340 772, 500 758 S 760 730, 920 761 S 1180 798, 1440 764"/>
-          <path d="M0 806 C 180 776, 340 796, 500 782 S 760 756, 920 786 S 1180 822, 1440 789"/>
+      <g class="mist-b"><rect x="-160" y="625" width="1760" height="130" fill="url(#dMist)" opacity=".42" filter="url(#dSoft)"/></g>
+      <g class="layer" data-depth="0.4">
+        <path d="M0 730 C 180 696, 340 720, 500 706 S 760 676, 920 708 S 1180 746, 1440 712 L1440 900 L0 900Z" fill="#2c3a2d"/>
+        <g fill="none" stroke="#405d3b" stroke-linecap="round" stroke-width="8" stroke-dasharray="1 12" opacity=".9">
+          <path d="M0 754 C 180 720, 340 744, 500 730 S 760 700, 920 732 S 1180 770, 1440 735"/>
+          <path d="M0 779 C 180 747, 340 769, 500 755 S 760 727, 920 758 S 1180 795, 1440 761"/>
+          <path d="M0 804 C 180 774, 340 794, 500 780 S 760 754, 920 784 S 1180 820, 1440 787"/>
         </g>
       </g>
-      <g class="layer" data-depth="0.7">
-        <path d="M0 818 C 200 790, 420 814, 620 800 S 980 780, 1180 804 S 1360 820, 1440 810 L1440 900 L0 900Z" fill="#17120c"/>
+      <g class="layer" data-depth="0.62">
+        <path d="M0 812 C 200 786, 420 808, 620 796 S 980 776, 1180 800 S 1360 816, 1440 806 L1440 900 L0 900Z" fill="#17110c"/>
+        <g fill="none" stroke="#17110c" stroke-width="3" stroke-linecap="round"><path d="M40 818 q-6 -40 -24 -72"/><path d="M52 818 q4 -52 22 -88"/><path d="M64 818 q10 -34 34 -54"/><path d="M1350 814 q-8 -44 -30 -76"/><path d="M1364 814 q2 -56 16 -92"/><path d="M1378 814 q12 -36 38 -58"/></g>
       </g>
-      <rect y="700" width="1440" height="200" fill="url(#ground)"/>
+      <rect y="720" width="1440" height="180" fill="url(#dGround)"/>
     </svg>
     <canvas class="motes" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="copy">
-        <img class="hero-logo" src="assets/img/avatar_256.png" alt="" width="120" height="120" data-reveal>
-        <p class="eyebrow" data-reveal style="--d:.1s">An independent game studio from India</p>
-        <h1 class="title-studio" id="studio-title" data-reveal style="--d:.2s">Masaala Chai Studios</h1>
-        <p class="lede" data-reveal style="--d:.3s">Brewing <em>The Last Atlas</em>: a cinematic adventure about a world that is losing its places. Steeped slowly, served warm.</p>
-        <div class="actions" data-reveal style="--d:.4s">
-          <a class="btn primary" href="the-last-atlas/">Taste The Last Atlas</a>
-          <a class="btn" href="#pour">Buy us a chai</a>
+        <p class="kicker" style="color:#f6c58e">A one-person game studio · India</p>
+        <h1 class="display" id="studio-title"><span class="line"><span>Masaala Chai</span></span><span class="line"><span><em>Studios</em></span></span></h1>
+        <p class="lead">Small games, brewed slowly. The first one, <em>The Last Atlas</em>, is about a village that forgets a boy. Its prologue is free on 4 December.</p>
+        <div class="actions">
+          <a class="btn fill" href="the-last-atlas/">Open The Last Atlas <svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn" href="#recipe">How we brew</a>
         </div>
       </div>
-      <div class="kulhad-wrap" aria-hidden="true">
-        <span class="hint">fresh brew ↓</span>
-        <svg viewBox="0 -10 200 260"><use href="#kulhad"/></svg>
+    </div>
+    <a class="scroll-cue" href="#recipe"><svg viewBox="0 0 22 40" aria-hidden="true"><rect x="1" y="1" width="20" height="34" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="dot" cx="11" cy="10" r="2.5" fill="currentColor"/></svg>pull up a stool</a>
+    <div class="counter-edge wood" aria-hidden="true"></div>
+    <div class="stall-cup" aria-hidden="true">
+      <span class="hint">fresh brew <svg viewBox="0 0 60 34"><path d="M2 8 C 20 2, 40 6, 54 26 M54 26 l-10 -2 M54 26 l1 -10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <svg viewBox="0 -10 200 260"><use href="#kulhad"/></svg>
+    </div>
+  </section>
+
+  <div class="ribbon jute" aria-hidden="true"><div class="track">
+    <span>The Last Atlas <b></b> free prologue <i>4 December</i> <b></b> one developer <b></b> made in India <b></b> Unreal Engine 5 <b></b> <i>served hot</i> <b></b> a village that forgets <b></b></span>
+    <span>The Last Atlas <b></b> free prologue <i>4 December</i> <b></b> one developer <b></b> made in India <b></b> Unreal Engine 5 <b></b> <i>served hot</i> <b></b> a village that forgets <b></b></span>
+    <span>The Last Atlas <b></b> free prologue <i>4 December</i> <b></b> one developer <b></b> made in India <b></b> Unreal Engine 5 <b></b> <i>served hot</i> <b></b> a village that forgets <b></b></span>
+    <span>The Last Atlas <b></b> free prologue <i>4 December</i> <b></b> one developer <b></b> made in India <b></b> Unreal Engine 5 <b></b> <i>served hot</i> <b></b> a village that forgets <b></b></span>
+  </div></div>
+  <div class="ribbon rev kraft" aria-hidden="true"><div class="track">
+    <span>Tea leaf <b></b> cardamom <b></b> ginger <i>a little bite</i> <b></b> milk <b></b> jaggery <b></b> time <i>lots of it</i> <b></b> stir <b></b> pour <b></b></span>
+    <span>Tea leaf <b></b> cardamom <b></b> ginger <i>a little bite</i> <b></b> milk <b></b> jaggery <b></b> time <i>lots of it</i> <b></b> stir <b></b> pour <b></b></span>
+    <span>Tea leaf <b></b> cardamom <b></b> ginger <i>a little bite</i> <b></b> milk <b></b> jaggery <b></b> time <i>lots of it</i> <b></b> stir <b></b> pour <b></b></span>
+    <span>Tea leaf <b></b> cardamom <b></b> ginger <i>a little bite</i> <b></b> milk <b></b> jaggery <b></b> time <i>lots of it</i> <b></b> stir <b></b> pour <b></b></span>
+  </div></div>
+
+  <!-- 6:30 a.m.: the recipe -->
+  <section class="chapter" id="recipe" data-tone="mist" aria-labelledby="recipe-title">
+    <p class="chapter-label" aria-hidden="true"><svg viewBox="0 0 34 34" data-draw><g class="ink-line"><path d="M3 25 C 10 20, 20 21, 31 25"/><path d="M10 23 a7 7 0 0 1 14 -1"/><path d="M17 7 l.3 5 M8 11 l3 3 M26 11 l-3 3"/></g></svg>6:30 a.m. · the recipe</p>
+    <svg class="sprig" viewBox="0 0 200 300" aria-hidden="true" data-draw><g class="ink-line">
+      <path d="M100 296 C 97 236, 105 170, 100 62"/>
+      <path d="M100 62 C 89 42, 95 18, 107 5 C 115 24, 112 46, 100 62Z"/>
+      <path d="M100 122 C 70 114, 40 92, 29 60 C 66 64, 92 86, 100 122Z"/><path d="M99 120 C 78 104, 54 84, 36 66"/>
+      <path d="M101 172 C 132 162, 166 138, 177 100 C 140 104, 112 130, 101 172Z"/><path d="M102 170 C 126 150, 152 126, 170 106"/>
+      <path d="M99 232 C 69 228, 33 208, 17 177 C 58 178, 88 198, 99 232Z"/><path d="M98 230 C 74 216, 44 198, 24 182"/>
+    </g></svg>
+    <div class="wrap split">
+      <div class="recipe-card paper" data-reveal>
+        <span class="tape t1"></span><span class="tape t2"></span>
+        <img class="stain" src="assets/tex/stain_ring_1.png" alt="" width="220" height="220" style="right:-46px;bottom:-56px;width:210px">
+        <p class="kicker">The house recipe</p>
+        <h2 id="recipe-title">One cup of <em>The Last Atlas</em></h2>
+        <p class="by">tap each one into the pot</p>
+        <ul class="ingredients">
+          <li tabindex="0" role="button" data-say="The leaf first. Without a world there is nothing to steep.">
+            <svg viewBox="0 0 46 46" aria-hidden="true"><g class="ink-line"><path d="M8 38 C 8 20, 22 8, 40 7 C 40 26, 28 38, 8 38Z"/><path d="M9 37 C 18 28, 26 20, 33 14"/></g></svg>
+            <div><b>Tea leaf: the world</b><span>Thirty-four rooms, every one built for the game: a road, an inn, a station buried for centuries.</span></div>
+            <em>1 whole world</em>
+          </li>
+          <li tabindex="0" role="button" data-say="Crushed cardamom. The question that keeps you playing.">
+            <svg viewBox="0 0 46 46" aria-hidden="true"><g class="ink-line"><path d="M12 30 C 8 20, 16 10, 24 9 C 34 12, 36 24, 30 32 C 25 38, 15 37, 12 30Z"/><path d="M15 29 C 18 20, 22 14, 26 11"/><path d="M33 36 l5 4"/></g></svg>
+            <div><b>Cardamom: the mystery</b><span>A village that swears a boy never existed, and a sister who knows better.</span></div>
+            <em>2 pods</em>
+          </li>
+          <li tabindex="0" role="button" data-say="Ginger, for the bite. Not too much.">
+            <svg viewBox="0 0 46 46" aria-hidden="true"><g class="ink-line"><path d="M7 30 C 6 22, 14 20, 18 23 C 20 14, 30 12, 32 19 C 38 16, 42 24, 37 29 C 34 34, 26 33, 23 31 C 18 37, 9 37, 7 30Z"/><path d="M19 25 l2 3 M30 22 l-1 3"/></g></svg>
+            <div><b>Ginger: the fights</b><span>Light combat and a few boss fights, one against a machine that has guarded a door for three hundred years.</span></div>
+            <em>a thumb</em>
+          </li>
+          <li tabindex="0" role="button" data-say="Milk. The people who make a place feel lived in.">
+            <svg viewBox="0 0 46 46" aria-hidden="true"><g class="ink-line"><path d="M16 6 h14 M17 6 v7 L11 20 V40 h24 V20 L29 13 V6"/><path d="M11 27 C 17 25, 28 29, 35 26"/></g></svg>
+            <div><b>Milk: the people</b><span>Neri, the innkeeper, the villagers who look away when you ask. Warmth, mostly.</span></div>
+            <em>a good splash</em>
+          </li>
+          <li tabindex="0" role="button" data-say="Jaggery. Sweet, but you pay for it.">
+            <svg viewBox="0 0 46 46" aria-hidden="true"><g class="ink-line"><path d="M8 17 L24 9 L39 16 L39 32 L23 40 L8 33Z"/><path d="M8 17 L23 24 L39 16 M23 24 V39"/></g></svg>
+            <div><b>Jaggery: the endings</b><span>Choices that change who trusts you, and three endings that each cost something.</span></div>
+            <em>to taste</em>
+          </li>
+          <li tabindex="0" role="button" data-say="And time. This one cannot be hurried.">
+            <svg viewBox="0 0 46 46" aria-hidden="true"><g class="ink-line"><path d="M12 6 h22 M12 40 h22 M14 7 C 14 18, 31 20, 32 39 M32 7 C 32 18, 15 20, 14 39"/><path d="M18 34 C 21 31, 25 31, 28 34"/></g></svg>
+            <div><b>Time: one developer</b><span>Made by one person in Unreal Engine 5, with no publisher and no rush.</span></div>
+            <em>as long as it takes</em>
+          </li>
+        </ul>
+      </div>
+      <div class="pot-wrap" data-reveal style="--d:.15s">
+        <svg class="pot" viewBox="0 0 420 400" role="img" aria-label="A brass pot of chai on a small stove">
+          <defs>
+            <linearGradient id="potMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5e3d14"/><stop offset=".22" stop-color="#b98a3c"/><stop offset=".42" stop-color="#f1d28e"/><stop offset=".6" stop-color="#c8984a"/><stop offset="1" stop-color="#4d3110"/></linearGradient>
+            <clipPath id="potBody"><path d="M60 150 A150 28 0 0 0 360 150 L 344 300 Q 210 336 76 300 Z"/></clipPath>
+          </defs>
+          <g class="steam" filter="url(#steamBlur)" transform="translate(112 18)"><path d="M78 86 C 58 64, 98 52, 80 30 S 92 6, 86 -2"/><path d="M102 86 C 120 66, 88 50, 106 28 S 98 4, 104 -4"/><path d="M124 88 C 140 70, 116 56, 130 38 S 122 14, 128 6"/></g>
+          <path d="M112 334 h196 l-16 44 h-164z" fill="#2a2522"/><path d="M98 330 h224 v8 h-224z" fill="#3b3430"/>
+          <g class="flame">
+            <path d="M150 332 q-12 -24 4 -44 q4 18 12 22 q4 -14 -2 -28 q24 18 12 50z" fill="#f2a54a"/>
+            <path d="M196 332 q-12 -28 6 -50 q6 20 12 24 q6 -16 0 -30 q24 22 10 56z" fill="#f5b85c"/>
+            <path d="M244 332 q-10 -22 4 -40 q4 16 10 20 q4 -12 -2 -24 q20 16 10 44z" fill="#f2a54a"/>
+            <path d="M168 332 q-4 -14 4 -22 q6 10 6 22z M214 332 q-4 -16 4 -26 q6 12 6 26z M258 332 q-4 -12 4 -20 q5 9 5 20z" fill="#6aa0d8"/>
+          </g>
+          <ellipse cx="210" cy="150" rx="150" ry="28" fill="#2b2420"/>
+          <ellipse class="brew" cx="210" cy="156" rx="138" ry="21" fill="#7f9aa8"/>
+          <g transform="translate(210 156) scale(1 .16)"><path class="swirl" d="M-70 0 a70 70 0 1 0 140 0 a50 50 0 1 0 -100 0 a30 30 0 1 0 60 0" fill="none" stroke="rgba(255,240,220,.7)" stroke-width="10" opacity="0"/></g>
+          <ellipse class="ripple" cx="210" cy="156" rx="44" ry="8"/>
+          <path class="drop" data-i="0" d="M196 140 c 8 -10 22 -10 28 -4 c -6 8 -18 12 -28 4z" fill="#4c6a43"/>
+          <ellipse class="drop" data-i="1" cx="212" cy="142" rx="10" ry="5" fill="#9bab6a"/>
+          <path class="drop" data-i="2" d="M198 142 q6 -8 14 -4 q8 -6 12 2 q-4 8 -12 6 q-8 4 -14 -4z" fill="#d9b27a"/>
+          <path class="drop" data-i="3" d="M210 124 q 10 15 0 21 q -10 -6 0 -21z" fill="#fbf4e6"/>
+          <rect class="drop" data-i="4" x="202" y="132" width="17" height="14" rx="3" fill="#a0602a"/>
+          <path class="drop" data-i="5" d="M202 124 h18 l-9 10 l9 10 h-18 l9 -10z" fill="none" stroke="#fbf4e6" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M62 170 q -36 4 -32 28 q 4 14 32 8" fill="none" stroke="#5e3d14" stroke-width="8" stroke-linecap="round"/>
+          <path d="M358 170 q 36 4 32 28 q -4 14 -32 8" fill="none" stroke="#5e3d14" stroke-width="8" stroke-linecap="round"/>
+          <path d="M60 150 A150 28 0 0 0 360 150 L 344 300 Q 210 336 76 300 Z" fill="url(#potMetal)"/>
+          <image href="assets/tex/brass.jpg" x="40" y="120" width="340" height="230" preserveAspectRatio="xMidYMid slice" clip-path="url(#potBody)" opacity=".5" style="mix-blend-mode:multiply"/>
+          <path d="M76 300 Q 210 336 344 300 L 346 282 Q 210 318 74 282 Z" fill="#1c140e" opacity=".55"/>
+          <path d="M112 196 q 6 50 10 92" stroke="#fff3d0" stroke-width="7" stroke-linecap="round" opacity=".28" fill="none"/>
+          <path d="M60 150 A150 28 0 0 0 360 150" fill="none" stroke="#f3d79a" stroke-width="5"/>
+          <path d="M60 150 A150 28 0 0 1 360 150" fill="none" stroke="#8a6326" stroke-width="4"/>
+        </svg>
+        <p class="pot-caption" aria-live="polite">The pot is on. Add something.</p>
+        <button class="btn stir" type="button">Give it a stir</button>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="recipe-title">
+  <!-- 12:15 p.m.: why -->
+  <section class="chapter manifesto" data-tone="noon" data-progress data-scene="manifesto" aria-label="Why we make games">
+    <p class="chapter-label" aria-hidden="true"><svg viewBox="0 0 34 34" data-draw><g class="ink-line"><circle cx="17" cy="17" r="6.5"/><path d="M17 3 l.2 5 M17 26 l-.2 5 M3 17 l5 .2 M26 17 l5 -.2 M7 7 l3.5 3.5 M24 24 l3 3 M27 7 l-3.4 3.2 M7 27 l3.3 -3.4"/></g></svg>12:15 p.m. · why</p>
+    <img class="stain" src="assets/tex/stain_ring_2.png" alt="" width="240" height="240" style="left:5%;top:14%;width:250px">
+    <img class="stain" src="assets/tex/stain_ring_1.png" alt="" width="180" height="180" style="right:7%;bottom:9%;width:170px;opacity:.32">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>The house recipe</p>
-      <h2 id="recipe-title" data-reveal>How we brew a game</h2>
-      <p class="muted" data-reveal>Like a good masaala chai: the right leaf, a sharp spice, and time on the stove.</p>
-      <ul class="recipe">
-        <li data-reveal data-tilt style="--d:.05s">
-          <span class="qty">1 whole world</span>
-          <svg class="ico" viewBox="0 0 54 54" fill="none" stroke="#9aab6e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 44 C 10 22, 26 9, 46 8 C 46 30, 32 44, 10 44Z"/><path d="M10 44 L 34 20"/><path d="M20 34 l8 -1 M26 28 l7 -1 M17 38 l-1 -7 M23 32 l-1 -6"/></svg>
-          <h3>The leaf: worlds</h3>
-          <p>Places that feel lived in and a little lost: misty roads, crowded inns, stations buried for centuries. Every room is built for the game.</p>
-        </li>
-        <li data-reveal data-tilt style="--d:.15s">
-          <span class="qty">a pinch of mystery</span>
-          <svg class="ico" viewBox="0 0 54 54" fill="none" stroke="#e3a73e" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M27 6 L31 21 L45 15 L35 27 L45 39 L31 33 L27 48 L23 33 L9 39 L19 27 L9 15 L23 21Z"/><circle cx="27" cy="27" r="4"/></svg>
-          <h3>The spice: story</h3>
-          <p>Stories with warmth and a sharp bite: a village that forgets, a sister who won't, and choices that stay with you.</p>
-        </li>
-        <li data-reveal data-tilt style="--d:.25s">
-          <span class="qty">as long as it takes</span>
-          <svg class="ico" viewBox="0 0 54 54" fill="none" stroke="#d27a49" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 30 h30 l-3 15 q-12 4 -24 0z"/><path d="M20 24 c-4 -4 4 -7 0 -12 M27 24 c-4 -4 4 -7 0 -12 M34 24 c-4 -4 4 -7 0 -12"/></svg>
-          <h3>The slow boil: craft</h3>
-          <p>One developer in India, brewing slowly in Unreal Engine 5, and pouring each cup for players as soon as it's ready.</p>
-        </li>
-      </ul>
-      <p class="recipe-note" data-reveal>Serve hot. Best shared.</p>
+      <p>We are <span data-hl>one developer</span> in India, making games the way chai is made at a roadside stall: <span data-hl>slowly,</span> on a small stove, for whoever stops by. Our first brew is <span data-hl>The Last Atlas</span>, a story about a village that forgets a boy, and the sister who <span data-hl>won't.</span></p>
+      <p class="sign">Masaala Chai Studios</p>
     </div>
   </section>
 
-  <section class="alt" aria-labelledby="stove-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow" data-reveal>On the stove</p>
-          <h2 id="stove-title" data-reveal style="margin:0">Our first game</h2>
-        </div>
-        <p class="muted" data-reveal>Free prologue on itch.io from 4 December 2026.</p>
-      </div>
-      <a class="feature-game" href="the-last-atlas/" data-tilt data-reveal>
-        <div class="art"><img src="assets/img/shot_04_vault_door.jpg" alt="The Wayfarer before a glowing vault door under the village" width="1600" height="900" loading="lazy"></div>
-        <div class="body">
-          <span class="badge"><i></i>Now brewing</span>
-          <p class="name">The Last Atlas</p>
-          <p class="muted" style="margin:0">A village says a boy never existed. His sister remembers every detail. A 2.5D mystery-adventure about roads that forget where they lead, and a courier who carries the last map that still remembers.</p>
-          <ul class="tags" aria-label="About the game">
-            <li>Mystery-adventure</li><li>2.5D</li><li>Unreal Engine 5</li><li>Windows</li><li>Free prologue</li>
-          </ul>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <section id="pour" aria-labelledby="pour-title">
-    <div class="wrap">
-      <div class="pour" data-reveal>
-        <button class="pour-cup" type="button" aria-label="Pour a chai">
-          <svg viewBox="0 -60 200 310" aria-hidden="true">
-            <defs><clipPath id="mouth"><ellipse cx="100" cy="100" rx="70" ry="10.5"/></clipPath></defs>
-            <rect class="stream" x="96" y="-60" width="8" height="160" rx="4" fill="#c58f5c"/>
-            <g class="steam" filter="url(#steamBlur)"><path d="M78 86 C 58 64, 98 52, 80 30 S 92 6, 86 -2"/><path d="M102 86 C 120 66, 88 50, 106 28 S 98 4, 104 -4"/><path d="M124 88 C 140 70, 116 56, 130 38 S 122 14, 128 6"/></g>
-            <ellipse cx="100" cy="98" rx="80" ry="15" fill="#5c2a12"/>
-            <g clip-path="url(#mouth)"><ellipse class="surface" cx="100" cy="100" rx="72" ry="11" fill="url(#chaiTop)"/></g>
-            <path d="M20 98 L180 98 L162 228 Q100 244 38 228 Z" fill="url(#clay)"/>
-            <path d="M20 98 L180 98 L176 120 Q100 134 24 120 Z" fill="#000" opacity=".12"/>
-            <ellipse cx="100" cy="98" rx="80" ry="15" fill="none" stroke="#e39a6b" stroke-width="3" opacity=".85"/>
-            <text x="100" y="186" text-anchor="middle" transform="rotate(-3 100 186)" style="font:600 30px var(--hand);fill:#f6dcbc;opacity:.88">pour me</text>
-          </svg>
-        </button>
-        <div>
-          <p class="eyebrow">Support the studio</p>
-          <h2 id="pour-title">Pour a chai</h2>
-          <p class="muted">Masaala Chai Studios is made without a publisher. If you'd like to help The Last Atlas reach Steam, buy us a chai on Ko-fi. Or pour one here first: tap the cup, it's on the house.</p>
-          <p class="count" aria-live="polite"></p>
-          <div class="actions" style="margin-top:14px">
-            <a class="btn primary kofi-cta" href="https://ko-fi.com/masaalachai">Buy us a real chai on Ko-fi</a>
+  <!-- 3:00 p.m.: the game on the stove; the photographs fan out as you scroll -->
+  <section class="stove" id="game" data-tone="stall" data-progress="pin" data-scene="stove" aria-labelledby="stove-title">
+    <div class="pin">
+      <div class="board tan" aria-hidden="true"><img class="stain" src="assets/tex/stain_ring_2.png" alt="" style="left:38%;top:62%;width:200px;opacity:.4"></div>
+      <p class="chapter-label" aria-hidden="true"><svg viewBox="0 0 34 34" data-draw><g class="ink-line"><path d="M7 13 L27 13 L24 30 Q17 32 10 30 Z"/><path d="M13 9 c-2 -2 2 -4 0 -6 M19 9 c-2 -2 2 -4 0 -6"/></g></svg>3:00 p.m. · on the stove</p>
+      <div class="wrap grid">
+        <div class="copy">
+          <div class="stamp" aria-hidden="true"><svg viewBox="0 0 132 132"><defs><path id="stampPath" d="M66 66 m-54 0 a54 54 0 1 1 108 0 a54 54 0 1 1 -108 0"/></defs><text style="font:600 10px var(--sans);fill:currentColor" textLength="334" lengthAdjust="spacing"><textPath href="#stampPath" textLength="334" lengthAdjust="spacing">NOW BREWING · NOW BREWING · NOW BREWING · </textPath></text></svg><b>Prologue<br>4 Dec</b></div>
+          <p class="kicker">Our first game</p>
+          <h2 id="stove-title">The Last Atlas</h2>
+          <p class="lead">A village says a boy never existed. His sister remembers every detail.</p>
+          <p>You play the courier she asks for help, carrying a brass instrument that finds roads the world has forgotten. A 2.5D mystery-adventure for Windows, made in Unreal Engine 5.</p>
+          <div class="actions">
+            <a class="btn fill" href="the-last-atlas/">Open the field notebook <svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn" href="the-last-atlas/#trailer">Watch the trailer</a>
           </div>
         </div>
+        <div class="polaroids" data-gallery>
+          <figure class="polaroid" style="--tx:-64%;--ty:-36%;--r:-12deg;--r0:-4deg"><span class="tape"></span><a href="assets/img/shot_03_the_inn.jpg" data-full="assets/img/shot_03_the_inn.jpg" data-caption="The inn at Greywick" data-cursor="Look"><img src="assets/img/thumb_03_the_inn.jpg" alt="The inn's crowded taproom by firelight" width="720" height="405" loading="lazy"></a><figcaption>the inn</figcaption></figure>
+          <figure class="polaroid" style="--tx:66%;--ty:-42%;--r:10deg;--r0:3deg"><span class="tape"></span><a href="assets/img/shot_05_the_warden.jpg" data-full="assets/img/shot_05_the_warden.jpg" data-caption="The Gate Warden" data-cursor="Look"><img src="assets/img/thumb_05_the_warden.jpg" alt="The Gate Warden, a towering machine, in the buried station" width="720" height="405" loading="lazy"></a><figcaption>the Warden</figcaption></figure>
+          <figure class="polaroid" style="--tx:-58%;--ty:44%;--r:7deg;--r0:-2deg"><span class="tape"></span><a href="assets/img/art_meeting_stone.jpg" data-full="assets/img/art_meeting_stone.jpg" data-caption="The Meeting Stone" data-cursor="Look"><img src="assets/img/thumb_art_meeting_stone.jpg" alt="A lone tree over golden grass at the Meeting Stone" width="720" height="405" loading="lazy"></a><figcaption>the meeting stone</figcaption></figure>
+          <figure class="polaroid" style="--tx:62%;--ty:46%;--r:-8deg;--r0:4deg"><span class="tape"></span><a href="assets/img/shot_04_vault_door.jpg" data-full="assets/img/shot_04_vault_door.jpg" data-caption="The vault door" data-cursor="Look"><img src="assets/img/thumb_04_vault_door.jpg" alt="The Wayfarer before a glowing vault door under the village" width="720" height="405" loading="lazy"></a><figcaption>a door that shouldn't exist</figcaption></figure>
+          <figure class="polaroid" style="--tx:0%;--ty:0%;--r:-3deg;--r0:-1deg"><span class="tape"></span><a href="assets/img/shot_01_village_night.jpg" data-full="assets/img/shot_01_village_night.jpg" data-caption="Greywick at night" data-cursor="Look"><img src="assets/img/thumb_01_village_night.jpg" alt="Greywick's street at night, lit windows in the rain" width="720" height="405" loading="lazy"></a><figcaption>Greywick, after dark</figcaption></figure>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="alt" aria-labelledby="follow-title">
+  <!-- 6:10 p.m.: the tally, on clay -->
+  <section class="chapter dusk-band clay torn-both" data-tone="dusk" aria-labelledby="tally-title">
+    <p class="chapter-label" aria-hidden="true" style="color:#ffd7a8"><svg viewBox="0 0 34 34" data-draw><g class="ink-line"><path d="M3 22 C 12 21, 22 23, 31 22"/><path d="M9 21 a8 8 0 0 1 16 0"/><path d="M6 27 C 13 26, 21 28, 28 27 M10 31 C 15 30, 20 31, 24 31"/></g></svg>6:10 p.m. · the tally</p>
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Stay for another cup</p>
-      <h2 id="follow-title" data-reveal>Follow along</h2>
-      <ul class="channels">
-        <li data-reveal><a href="https://www.youtube.com/@masaalachaistudios">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-          <div><b>YouTube</b><span>Trailers and Shorts</span></div></a></li>
-        <li data-reveal style="--d:.1s"><a href="https://masaala-chai-studio.itch.io/the-last-atlas">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-4 4c-1.2 0-2-.6-2.8-1.5h-6.4C8 16.4 7.2 17 6 17a4 4 0 0 1-4-4v-1a4 4 0 0 1 4-4zm1 2.5v1.3H5.7v1.4H7v1.3h1.4v-1.3h1.3v-1.4H8.4v-1.3zm8.8.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
-          <div><b>itch.io</b><span>The free prologue</span></div></a></li>
-        <li data-reveal style="--d:.2s"><a href="https://ko-fi.com/masaalachai">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13v5.5A5.5 5.5 0 0 1 11.5 18h-2A5.5 5.5 0 0 1 4 12.5zm13 1.5h1.2a2.8 2.8 0 0 1 0 5.6H17v-1.8h1.2a1 1 0 0 0 0-2H17zM3 19.5h15V21H3z"/></svg>
-          <div><b>Ko-fi</b><span>Support the full game</span></div></a></li>
-        <li data-reveal style="--d:.3s"><a href="mailto:" data-email data-user="chaitanyakishore3005" data-domain="gmail.com" data-keep="1">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zm2 2v.4l7 4.6 7-4.6V8l-7 4.5z"/></svg>
-          <div><b>Write to us</b><span>Players, press and creators</span></div></a></li>
+      <p class="kicker" style="color:#ffd7a8">What's in the pot so far</p>
+      <h2 class="title" id="tally-title" data-split>Counted on the back of a <em>bill book.</em></h2>
+      <div class="counts">
+        <div data-reveal><b data-count="34">34</b><span>Rooms</span><em>each one built for the game</em></div>
+        <div data-reveal style="--d:.06s"><b data-count="6">6</b><span>Acts</span><em>and a prologue</em></div>
+        <div data-reveal style="--d:.12s"><b data-count="8">8</b><span>Regions</span><em>on one map</em></div>
+        <div data-reveal style="--d:.18s"><b data-count="3">3</b><span>Endings</span><em>each one costs something</em></div>
+        <div data-reveal style="--d:.24s"><b data-count="1">1</b><span>Developer</span><em>no publisher</em></div>
+        <div data-reveal style="--d:.3s"><b>∞</b><span>Cups of chai</span><em>roughly</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9:00 p.m.: one more cup -->
+  <section class="chapter night" id="pour" data-tone="night" aria-labelledby="pour-title">
+    <canvas class="stars" aria-hidden="true"></canvas>
+    <p class="chapter-label" aria-hidden="true"><svg viewBox="0 0 34 34" data-draw><g class="ink-line"><path d="M21 5 C 12 7, 8 16, 11 23 C 14 30, 24 32, 30 27 C 22 27, 16 22, 16 15 C 16 10, 18 7, 21 5Z"/><path d="M6 6 l1.5 3 l3 .5 l-3 1.5 l-.5 3 l-1.5 -3 l-3 -.5 l3 -1.5z"/></g></svg>9:00 p.m. · one more cup</p>
+    <div class="wrap">
+      <div class="counter wood" data-reveal>
+        <div class="grid">
+          <div class="pour-copy">
+            <p class="kicker">Support the studio</p>
+            <h2 class="title" id="pour-title">Pour a <em>chai</em></h2>
+            <p>There's no publisher behind this. If you'd like to help The Last Atlas get to Steam, a chai on Ko-fi goes straight into that. Or pour one here first: tap the kettle, this one's on the house.</p>
+            <p class="count" aria-live="polite"></p>
+            <div class="actions" style="margin-top:18px">
+              <a class="btn fill" href="https://ko-fi.com/masaalachai">Buy a real chai on Ko-fi <svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+          <button class="pour-stage" type="button" aria-label="Pour a chai from the kettle" data-cursor="Pour">
+            <svg viewBox="40 0 400 340" aria-hidden="true">
+              <defs>
+                <linearGradient id="kMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f6a66"/><stop offset=".3" stop-color="#c9c4bd"/><stop offset=".46" stop-color="#f1ece4"/><stop offset=".7" stop-color="#9c968f"/><stop offset="1" stop-color="#55504b"/></linearGradient>
+                <clipPath id="kBody"><path d="M262 172 Q 246 80 330 74 Q 414 80 398 172 Z"/></clipPath>
+                <clipPath id="cupMouth"><ellipse cx="188" cy="262" rx="50" ry="9"/></clipPath>
+              </defs>
+              <text x="54" y="78" transform="rotate(-7 54 78)" style="font:400 30px var(--hand);fill:#f6d39a">tap the kettle</text>
+              <path d="M200 74 C 232 60, 262 64, 280 86 M280 86 l-11 -2 M280 86 l0 -11" fill="none" stroke="#f6d39a" stroke-width="2" stroke-linecap="round"/>
+              <path class="pour-stream" d="M202 197 C 199 215, 192 238, 189 262"/>
+              <g class="kettle">
+                <path d="M292 86 Q 330 18 368 86" fill="none" stroke="#2f241d" stroke-width="9" stroke-linecap="round"/>
+                <path d="M268 146 Q 240 146 222 126 L 205 110 Q 200 103 208 104 L 230 118 Q 248 130 270 126 Z" fill="url(#kMetal)"/>
+                <path d="M262 172 Q 246 80 330 74 Q 414 80 398 172 Z" fill="url(#kMetal)"/>
+                <image href="assets/tex/grain.jpg" x="240" y="70" width="170" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#kBody)" opacity=".7" style="mix-blend-mode:multiply"/>
+                <path d="M262 172 Q 330 186 398 172 L 396 158 Q 330 172 264 158 Z" fill="#2a2420" opacity=".6"/>
+                <path d="M286 108 q 4 30 2 52" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" opacity=".45" fill="none"/>
+                <path d="M356 120 q 6 -4 10 2" stroke="#4a4540" stroke-width="2" fill="none" opacity=".6"/>
+                <ellipse cx="330" cy="80" rx="40" ry="8" fill="#b9b3ab"/><circle cx="330" cy="70" r="7" fill="#2f241d"/>
+              </g>
+              <ellipse cx="188" cy="262" rx="54" ry="11" fill="#4a210e"/>
+              <g clip-path="url(#cupMouth)"><ellipse class="cup-surface" cx="188" cy="264" rx="52" ry="10" fill="url(#chaiTop)"/></g>
+              <path d="M134 262 L242 262 L230 330 Q188 342 146 330 Z" fill="url(#clayG)"/>
+              <path d="M134 262 L242 262 L239 276 Q188 286 137 276 Z" fill="#000" opacity=".14"/>
+              <ellipse cx="188" cy="262" rx="54" ry="11" fill="none" stroke="#e39a6b" stroke-width="2.6" opacity=".85"/>
+              <g class="cup-steam steam" filter="url(#steamBlur)" transform="translate(112 176) scale(.76)"><path d="M78 86 C 58 64, 98 52, 80 30 S 92 6, 86 -2"/><path d="M102 86 C 120 66, 88 50, 106 28 S 98 4, 104 -4"/><path d="M124 88 C 140 70, 116 56, 130 38 S 122 14, 128 6"/></g>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <h2 class="title" style="margin:120px 0 0" data-split>Stay for <em>another cup</em></h2>
+      <ul class="tags">
+        <li style="--i:0"><a class="kraft" href="https://www.youtube.com/@masaalachaistudios"><b>YouTube</b><span>Trailers and Shorts</span></a></li>
+        <li style="--i:1"><a class="tan" href="https://masaala-chai-studio.itch.io/the-last-atlas"><b>itch.io</b><span>The free prologue</span></a></li>
+        <li style="--i:2"><a class="clay" href="https://ko-fi.com/masaalachai"><b>Ko-fi</b><span>Help finish the game</span></a></li>
+        <li style="--i:3"><a class="linen" href="mailto:" data-email data-user="chaitanyakishore3005" data-domain="gmail.com" data-keep="1"><b>Write to us</b><span>Players, press and creators</span></a></li>
       </ul>
     </div>
   </section>
 </main>
 
+<dialog class="lightbox" aria-label="Screenshot">
+  <button type="button" class="close" aria-label="Close">×</button>
+  <button type="button" class="prev" aria-label="Previous">‹</button>
+  <button type="button" class="next" aria-label="Next">›</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
 <footer class="site-foot">
   <div class="wrap">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><defs><path id="sealPath" d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"/></defs><text style="font:600 9px var(--sans);fill:currentColor"><textPath href="#sealPath" textLength="298" lengthAdjust="spacing">MASAALA CHAI STUDIOS · SERVED HOT · INDIA · </textPath></text></svg>
+      <svg class="cup" viewBox="0 -10 200 260"><use href="#kulhad"/></svg>
+    </div>
     <div>
-      <p class="sign">Thank you for being here early.</p>
+      <p class="sign">Thank you for stopping by the stall.</p>
       <p>© 2026 Masaala Chai Studios. The Last Atlas is made in Unreal Engine 5. Unreal Engine is a trademark of Epic Games, Inc.</p>
-      <p>Contact: <a href="mailto:" data-email data-user="chaitanyakishore3005" data-domain="gmail.com">chaitanyakishore3005 [at] gmail.com</a></p>
+      <p>Write to us: <a href="mailto:" data-email data-user="chaitanyakishore3005" data-domain="gmail.com">chaitanyakishore3005 [at] gmail.com</a></p>
     </div>
     <nav aria-label="Footer">
       <ul>

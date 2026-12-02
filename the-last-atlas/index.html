@@ -1,16 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="atlas" class="atlas-page">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Last Atlas · Masaala Chai Studios</title>
 <meta name="description" content="The Last Atlas: a 2.5D mystery-adventure from India. A village says a boy never existed; his sister remembers. Watch the trailer, play the free prologue.">
-<meta name="theme-color" content="#0a0d1b">
+<meta name="theme-color" content="#0b0f21">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/ebgaramond.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../assets/fonts/caveat.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../assets/img/hero_village.jpg" as="image">
 <link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(h){try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(sessionStorage.getItem('veil')==='1'){sessionStorage.removeItem('veil');if(!r)h.classList.add('from-veil');}}catch(e){}h.classList.add('js');})(document.documentElement);</script>
+<noscript><style>[data-reveal],[data-wipe]{opacity:1;transform:none;clip-path:none}.title-atlas .t i{opacity:1;filter:none;transform:none}.title-atlas .scratch{display:none}[data-draw] path{stroke-dashoffset:0}</style></noscript>
 <script src="../assets/js/atlas_data.js" defer></script>
 <script src="../assets/js/site.js" defer></script>
 <!-- seo -->
@@ -34,116 +38,172 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://masaalachaistudios.me/#studio", "name": "Masaala Chai Studios", "url": "https://masaalachaistudios.me/", "logo": "https://masaalachaistudios.me/assets/img/avatar_256.png", "image": "https://masaalachaistudios.me/assets/img/avatar_256.png", "description": "A small independent game studio from India, making The Last Atlas.", "sameAs": ["https://www.youtube.com/@masaalachaistudios", "https://masaala-chai-studio.itch.io", "https://ko-fi.com/masaalachai"], "address": {"@type": "PostalAddress", "addressCountry": "IN"}}, {"@type": "VideoGame", "@id": "https://masaalachaistudios.me/the-last-atlas/#game", "name": "The Last Atlas", "url": "https://masaalachaistudios.me/the-last-atlas/", "description": "A 2.5D mystery-adventure. A village says a boy never existed, but his sister remembers every detail. As the Wayfarer, follow a child's map beneath the village, across a continent whose roads forget where they lead. Free prologue on itch.io from 4 December 2026.", "image": ["https://masaalachaistudios.me/assets/img/og_the_last_atlas.jpg", "https://masaalachaistudios.me/assets/img/shot_01_village_night.jpg", "https://masaalachaistudios.me/assets/img/shot_04_vault_door.jpg"], "genre": ["Adventure", "Mystery", "Indie"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "Game", "playMode": "SinglePlayer", "inLanguage": "en", "author": {"@id": "https://masaalachaistudios.me/#studio"}, "publisher": {"@id": "https://masaalachaistudios.me/#studio"}, "creator": {"@id": "https://masaalachaistudios.me/#studio"}, "gameLocation": "Orthea", "keywords": "mystery adventure, 2.5D, story-rich, indie game, India, Unreal Engine 5, free prologue", "trailer": {"@type": "VideoObject", "name": "He Never Existed | The Last Atlas Trailer (4K)", "description": "Trailer for The Last Atlas, a 2.5D mystery-adventure: a village says a boy never existed, and his sister remembers every detail.", "thumbnailUrl": ["https://masaalachaistudios.me/assets/img/shot_04_vault_door.jpg", "https://i.ytimg.com/vi/OUsQUPPyZz0/maxresdefault.jpg"], "uploadDate": "2026-11-26", "duration": "PT1M44S", "embedUrl": "https://www.youtube.com/embed/OUsQUPPyZz0", "contentUrl": "https://www.youtube.com/watch?v=OUsQUPPyZz0"}, "sameAs": ["https://masaala-chai-studio.itch.io/the-last-atlas"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masaala Chai Studios", "item": "https://masaalachaistudios.me/"}, {"@type": "ListItem", "position": 2, "name": "The Last Atlas", "item": "https://masaalachaistudios.me/the-last-atlas/"}]}]}</script>
 <!-- /seo -->
 </head>
-<body>
+<body data-root="../" data-sound="rain:0.4,raindrop:0.15">
 <a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    <filter id="steamBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <linearGradient id="clayG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3a1d"/><stop offset=".35" stop-color="#b8653a"/><stop offset=".6" stop-color="#c9774a"/><stop offset="1" stop-color="#6e3318"/></linearGradient>
+    <radialGradient id="chaiTop" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#dcb07e"/><stop offset="1" stop-color="#a87045"/></radialGradient>
+    <symbol id="kulhad" viewBox="0 0 200 250">
+      <g class="steam" transform="translate(0 6)" filter="url(#steamBlur)"><path d="M78 86 C 58 64, 98 52, 80 30 S 92 6, 86 -2"/><path d="M102 86 C 120 66, 88 50, 106 28 S 98 4, 104 -4"/><path d="M124 88 C 140 70, 116 56, 130 38 S 122 14, 128 6"/></g>
+      <ellipse cx="100" cy="98" rx="80" ry="15" fill="#5c2a12"/>
+      <path d="M20 98 L180 98 L162 228 Q100 244 38 228 Z" fill="url(#clayG)"/>
+      <path d="M20 98 L180 98 L176 120 Q100 134 24 120 Z" fill="#000" opacity=".12"/>
+      <ellipse cx="100" cy="100" rx="70" ry="10.5" fill="url(#chaiTop)"/>
+      <ellipse cx="100" cy="98" rx="80" ry="15" fill="none" stroke="#e39a6b" stroke-width="3" opacity=".85"/>
+      <text x="100" y="178" text-anchor="middle" transform="rotate(-3 100 178)" style="font:600 31px var(--hand);fill:#f6dcbc;opacity:.88">masaala</text>
+      <text x="100" y="206" text-anchor="middle" transform="rotate(-3 100 206)" style="font:600 27px var(--hand);fill:#f6dcbc;opacity:.88">chai</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="veil" aria-hidden="true"><i></i><i></i><i><svg viewBox="0 -10 200 260"><use href="#kulhad"/></svg></i></div>
 
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="../" aria-label="Masaala Chai Studios, home">
-      <img src="../assets/img/avatar_96.png" alt="" width="42" height="42">
-      <span>Masaala Chai Studios</span>
+      <img src="../assets/img/avatar_96.png" alt="" width="44" height="44">
+      <span><b>Masaala Chai Studios</b><i>games, brewed slowly</i></span>
     </a>
     <nav aria-label="Main">
       <ul class="nav">
-        <li><a href="./" aria-current="page">The Last Atlas</a></li>
-        <li><a href="#atlas">The Atlas</a></li>
-        <li><a href="../press/">Press kit</a></li>
-        <li><a href="https://ko-fi.com/masaalachai">Support</a></li>
+        <li><a href="./" aria-current="page">The Last Atlas<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 22 2, 40 9, 60 5 S 88 3, 98 6"/></svg></a></li>
+        <li class="wide-only"><a href="#atlas">The Atlas<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 20 8, 44 2, 62 6 S 86 7, 98 4"/></svg></a></li>
+        <li><a href="../press/">Press kit<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 26 3, 46 8, 66 5 S 90 4, 98 6"/></svg></a></li>
+        <li><a href="https://ko-fi.com/masaalachai">Support<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 24 7, 44 3, 64 6 S 88 5, 98 5"/></svg></a></li>
+        <li><button class="sound-btn" type="button" aria-pressed="false" aria-label="Turn the sound on" data-cursor="Rain"><svg class="bars" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="2.6" height="14" rx="1.2"/><rect x="6.6" y="3" width="2.6" height="14" rx="1.2"/><rect x="11.2" y="3" width="2.6" height="14" rx="1.2"/><rect x="15.8" y="3" width="2.6" height="14" rx="1.2"/></svg></button></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="game-title">
-    <img class="bg" src="../assets/img/hero_village.jpg" alt="" width="2000" height="1125" fetchpriority="high" data-depth="0.25">
+  <!-- rain over Greywick; your pointer is the lantern -->
+  <section class="rainy" data-tone="rain" aria-labelledby="game-title">
+    <img class="bg" src="../assets/img/hero_village.jpg" alt="" width="1920" height="1080" fetchpriority="high">
     <canvas class="rain" aria-hidden="true"></canvas>
+    <div class="lantern" aria-hidden="true"></div>
     <div class="fog" aria-hidden="true"></div>
     <figure class="instrument" aria-hidden="true">
       <svg viewBox="0 0 200 200">
         <defs>
-          <radialGradient id="brass" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f6d58f"/><stop offset=".55" stop-color="#b98a3c"/><stop offset="1" stop-color="#6e4a19"/></radialGradient>
-          <radialGradient id="face" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a1f17"/><stop offset="1" stop-color="#130d09"/></radialGradient>
+          <radialGradient id="brassG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f6d58f"/><stop offset=".55" stop-color="#b98a3c"/><stop offset="1" stop-color="#6e4a19"/></radialGradient>
+          <radialGradient id="faceG" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a1f17"/><stop offset="1" stop-color="#130d09"/></radialGradient>
+          <clipPath id="ringClip"><circle cx="100" cy="100" r="96"/></clipPath>
         </defs>
-        <circle cx="100" cy="100" r="96" fill="url(#brass)"/>
+        <circle cx="100" cy="100" r="96" fill="url(#brassG)"/>
+        <image href="../assets/tex/brass.jpg" x="4" y="4" width="192" height="192" clip-path="url(#ringClip)" opacity=".55" style="mix-blend-mode:multiply"/>
         <circle cx="100" cy="100" r="84" fill="#3b2a14"/>
-        <circle cx="100" cy="100" r="80" fill="url(#face)"/>
-        <g stroke="#c9a25e" stroke-linecap="round">
-          <path d="M100 26 v10 M100 164 v10 M26 100 h10 M164 100 h10" stroke-width="2.5"/>
-          <path d="M147.4 52.6 l-5 5 M52.6 147.4 l5 -5 M52.6 52.6 l5 5 M147.4 147.4 l-5 -5" stroke-width="1.6"/>
-        </g>
+        <circle cx="100" cy="100" r="80" fill="url(#faceG)"/>
+        <g stroke="#c9a25e" stroke-linecap="round"><path d="M100 26 v10 M100 164 v10 M26 100 h10 M164 100 h10" stroke-width="2.5"/><path d="M147.4 52.6 l-5 5 M52.6 147.4 l5 -5 M52.6 52.6 l5 5 M147.4 147.4 l-5 -5" stroke-width="1.6"/></g>
         <path d="M100 44 L106 100 L100 156 L94 100Z M44 100 L100 94 L156 100 L100 106Z" fill="#c9a25e" opacity=".14"/>
         <text x="100" y="138" text-anchor="middle" style="font:italic 12px var(--serif);fill:#c9a25e;letter-spacing:3px">E · V</text>
-        <g class="needle">
-          <path d="M100 30 L108 100 L92 100Z" fill="#e56b3e"/>
-          <path d="M100 170 L108 100 L92 100Z" fill="#e9dcc0"/>
-          <circle cx="100" cy="100" r="7" fill="url(#brass)" stroke="#3b2a14" stroke-width="1.5"/>
-        </g>
+        <g class="needle"><path d="M100 30 L108 100 L92 100Z" fill="#e56b3e"/><path d="M100 170 L108 100 L92 100Z" fill="#e9dcc0"/><circle cx="100" cy="100" r="7" fill="url(#brassG)" stroke="#3b2a14" stroke-width="1.5"/></g>
       </svg>
       <figcaption>its needle has never pointed north</figcaption>
     </figure>
     <div class="wrap">
-      <p class="eyebrow" data-reveal>A 2.5D mystery-adventure</p>
-      <h1 class="title-atlas" id="game-title">
-        <span class="t">The Last Atlas</span>
-        <svg class="scratch" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M6 58 C 80 30, 150 82, 230 46 S 370 74, 440 40 S 570 78, 650 44 S 790 72, 870 40 S 960 62, 996 48"/>
-          <path d="M14 40 C 120 70, 200 26, 300 62 S 470 30, 560 64 S 720 28, 820 60 S 940 34, 990 58"/>
-        </svg>
-      </h1>
-      <p class="lede" data-reveal style="--d:.2s">A village says a boy never existed. <em>His sister remembers every detail.</em></p>
-      <div class="actions" data-reveal style="--d:.35s">
-        <a class="btn primary" href="https://masaala-chai-studio.itch.io/the-last-atlas">Play the free prologue <small>· itch.io, 4 Dec</small></a>
-        <a class="btn" href="#trailer">Watch the trailer</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="trailer" aria-labelledby="trailer-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="caps" id="trailer-title" data-reveal style="margin:0">Trailer</h2>
-        <p class="hand" data-reveal>he never existed. or did he?</p>
-      </div>
-      <div class="video" data-yt="OUsQUPPyZz0" data-title="The Last Atlas trailer" data-reveal>
-        <a href="https://youtu.be/OUsQUPPyZz0"><img src="../assets/img/shot_04_vault_door.jpg" alt="The vault door under Greywick, glowing in the dark" width="1600" height="900" loading="lazy"></a>
-        <button type="button" aria-label="Play the trailer">
-          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-          <span class="label">He Never Existed · 1:44 · 4K</span>
-        </button>
-      </div>
-      <p class="video-note">The video plays from YouTube when you press play. <a href="https://youtu.be/OUsQUPPyZz0">Watch it on YouTube</a> instead.</p>
-    </div>
-  </section>
-
-  <section class="alt" aria-labelledby="story-title">
-    <div class="wrap split">
-      <div class="prose">
-        <p class="eyebrow" data-reveal>The story</p>
-        <h2 id="story-title" data-reveal>Two beds. Two bowls. One brother nobody remembers.</h2>
-        <p data-reveal>On a quiet road at the edge of Orthea, two bells answer each other across the valley. A girl named Neri asks a passing courier to find her brother, Iven. The village says she never had one.</p>
-        <p data-reveal>But there are two beds in her house, two bowls on the table, and a blue cup with a chipped rim where a boy once bit it.</p>
-        <p data-reveal>Orthea is a continent whose roads can forget where they lead, and whole towns can be cut out of the world. As the <strong>Wayfarer</strong>, a courier carrying a brass instrument that senses lost connections, you follow a child's hand-drawn map beneath the village, open a door that should not exist, and face a machine that has guarded a buried station for three hundred years.</p>
-      </div>
-      <img class="framed" src="../assets/img/shot_02_neris_house.jpg" alt="Neri's house: the two beds by the fire" width="1600" height="900" loading="lazy" data-reveal data-tilt>
-    </div>
-  </section>
-
-  <section id="atlas" aria-labelledby="atlas-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow" data-reveal>The Atlas of Orthea</p>
-          <h2 id="atlas-title" data-reveal style="margin:0">Eight regions. One map that still remembers.</h2>
+      <div class="copy">
+        <p class="kicker" style="color:#f4bb6a">A 2.5D mystery-adventure</p>
+        <h1 class="title-atlas" id="game-title">
+          <span class="sr">The Last Atlas</span>
+          <span class="t" aria-hidden="true"><b><i style="--i:0">T</i><i style="--i:1">h</i><i style="--i:2">e</i></b> <b><i style="--i:3">L</i><i style="--i:4">a</i><i style="--i:5">s</i><i style="--i:6">t</i></b> <b><i style="--i:7">A</i><i style="--i:8">t</i><i style="--i:9">l</i><i style="--i:10">a</i><i style="--i:11">s</i></b></span>
+          <svg class="scratch" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M6 58 C 80 30, 150 82, 230 46 S 370 74, 440 40 S 570 78, 650 44 S 790 72, 870 40 S 960 62, 996 48"/>
+            <path d="M14 40 C 120 70, 200 26, 300 62 S 470 30, 560 64 S 720 28, 820 60 S 940 34, 990 58"/>
+          </svg>
+        </h1>
+        <p class="lead" style="color:#efe6d6;margin-top:22px">A village says a boy never existed. <em style="color:#f4bb6a">His sister remembers every detail.</em></p>
+        <div class="actions">
+          <a class="btn fill" href="https://masaala-chai-studio.itch.io/the-last-atlas">Play the free prologue <small>· itch.io, 4 Dec</small></a>
+          <a class="btn" href="#trailer">Watch the trailer</a>
         </div>
-        <p class="muted" data-reveal style="max-width:40ch">This is the chart from the game's own Field Notebook. Choose a region; hover a place and its scratched-out name comes back.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- the courier's notebook opens as you scroll -->
+  <section class="notebook" data-tone="study" data-progress="pin" data-scene="notebook" aria-label="The courier's field notebook">
+    <div class="pin">
+      <div class="desk wood" aria-hidden="true"></div>
+      <div class="book">
+        <div class="page paper">
+          <img class="stain" src="../assets/tex/stain_ring_2.png" alt="" style="right:-60px;top:-50px;width:190px;opacity:.4">
+          <p class="hand">Greywick. Rain, again.</p>
+          <p class="typed">The bells answered each other twice before I reached the village. A girl named Neri asked me to find her brother, Iven. Nobody else in Greywick remembers him. They say so kindly.</p>
+          <figure class="photo"><span class="tape"></span><img src="../assets/img/thumb_02_neris_house.jpg" alt="Neri's house: two beds by the fire" width="720" height="405" loading="lazy"><figcaption>two beds. two bowls.</figcaption></figure>
+        </div>
+        <div class="cover">
+          <div class="front leather" aria-hidden="true"><div class="emboss">Field<br>Notebook<small>E. V.</small></div><span class="strap"></span></div>
+          <div class="back leather">
+            <div class="label paper"><span class="tape"></span><p class="hand">Iven. Iven. Iven.</p><small>keep saying it</small></div>
+            <svg class="pressed" viewBox="0 0 100 150" aria-hidden="true"><g class="ink-line"><path d="M50 148 C 49 110, 52 70, 50 30"/><path d="M50 30 C 44 20, 47 8, 53 2 C 57 12, 56 22, 50 30Z"/><path d="M50 62 C 34 58, 20 46, 15 30 C 34 32, 46 44, 50 62Z"/><path d="M51 88 C 66 83, 83 70, 88 50 C 70 52, 56 66, 51 88Z"/></g></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the story: the photographs change as the notes go by -->
+  <section class="chapter story" data-tone="night" aria-labelledby="story-title">
+    <div class="wrap">
+      <p class="kicker">The story</p>
+      <h2 class="title" id="story-title" data-split>Two beds. Two bowls. <em>One brother nobody remembers.</em></h2>
+      <div class="grid">
+        <div class="frame-col">
+          <div class="frame" aria-hidden="true">
+            <figure data-beat="0" style="--r:-2deg"><img src="../assets/img/art_road.jpg" alt="" width="1600" height="900" loading="lazy"><figcaption>the road in</figcaption></figure>
+            <figure data-beat="1" style="--r:1.6deg"><img src="../assets/img/shot_01_village_night.jpg" alt="" width="1600" height="900" loading="lazy"><figcaption>Greywick</figcaption></figure>
+            <figure data-beat="2" style="--r:-1.2deg"><img src="../assets/img/shot_02_neris_house.jpg" alt="" width="1600" height="900" loading="lazy"><figcaption>Neri's house</figcaption></figure>
+            <figure data-beat="3" style="--r:2.2deg"><img src="../assets/img/shot_04_vault_door.jpg" alt="" width="1600" height="900" loading="lazy"><figcaption>under the village</figcaption></figure>
+            <figure data-beat="4" style="--r:-2.6deg"><img src="../assets/img/shot_05_the_warden.jpg" alt="" width="1600" height="900" loading="lazy"><figcaption>still on duty</figcaption></figure>
+          </div>
+        </div>
+        <ol class="beats">
+          <li class="beat"><p class="day">the road in</p><h3>A road that ends in rock</h3><p>The signpost at the edge of Greywick has been scratched blank. Beyond it the road stops at a cliff face, as if it never went anywhere at all.</p></li>
+          <li class="beat"><p class="day">Greywick</p><h3>A girl who keeps asking</h3><p>Neri asks the courier to find her brother, <span class="scrawl">Iven<svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 20 4, 30 20, 50 10 S 80 18, 98 8"/></svg></span>. Everyone in the village tells her the same thing, gently: she never had one.</p></li>
+          <li class="beat"><p class="day">Neri's house</p><h3>Two of everything</h3><p>Two beds by the fire, two bowls on the table, and a blue cup with a chipped rim where a boy once bit it. Somebody lived here. The <span class="scrawl">village<svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 24 18, 40 4, 60 14 S 86 8, 98 14"/></svg></span> has stopped seeing it.</p></li>
+          <li class="beat"><p class="day">under the village</p><h3>A door that shouldn't exist</h3><p>A child's map leads beneath Greywick, to a vault door nobody admits is there. The brass instrument hums near it, the way it does near roads the world has lost.</p></li>
+          <li class="beat"><p class="day">the buried station</p><h3>Something still on duty</h3><p>Behind the door, a survey station buried for three hundred years, and the Gate Warden: a machine still obeying an order nobody alive remembers giving.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- the trailer, in a cinema that grows as you reach it -->
+  <section class="cinema" id="trailer" data-tone="cinema" data-progress aria-labelledby="trailer-title">
+    <div class="wrap">
+      <p class="kicker">Lights down</p>
+      <h2 class="title" id="trailer-title" data-split>He never <em>existed.</em></h2>
+      <div class="screen">
+        <div class="video" data-yt="OUsQUPPyZz0" data-title="The Last Atlas trailer">
+          <a href="https://youtu.be/OUsQUPPyZz0"><img src="../assets/img/shot_04_vault_door.jpg" alt="The vault door under Greywick, glowing in the dark" width="1600" height="900" loading="lazy"></a>
+          <button type="button" aria-label="Play the trailer" data-cursor="Play">
+            <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+            <span class="label">He Never Existed · 1:44 · 4K</span>
+          </button>
+        </div>
+      </div>
+      <p class="video-note">It plays from YouTube when you press play. Or <a href="https://youtu.be/OUsQUPPyZz0">watch it on YouTube</a>.</p>
+    </div>
+  </section>
+
+  <!-- the Atlas of Orthea, on the desk -->
+  <section class="chapter wood dim" id="atlas" data-tone="study" aria-labelledby="atlas-title">
+    <div class="wrap">
+      <p class="kicker" style="color:#f6c58e">The Atlas of Orthea</p>
+      <h2 class="title" id="atlas-title" data-split>Eight regions. <em>One map</em> that still remembers.</h2>
+      <p style="color:#e9d6bb;max-width:52ch;margin-bottom:34px">This is the chart from the game's own notebook. Pick a region. Hover a place and its scratched-out name comes back.</p>
       <div class="atlas">
         <div class="atlas-sheet" data-reveal>
           <div class="atlas-scroll"><div id="atlas-map" data-img="../assets/img/"></div></div>
           <span class="atlas-hint" aria-hidden="true">tap a region</span>
+          <img class="stain" src="../assets/tex/stain_ring_1.png" alt="">
         </div>
-        <aside class="atlas-panel" id="atlas-panel" aria-live="polite" data-reveal style="--d:.15s">
+        <aside class="index-card paper" id="atlas-panel" aria-live="polite" data-reveal style="--d:.15s">
           <figure><img src="../assets/img/region_greywick.jpg" alt="Greywick, from The Last Atlas" width="1200" height="675" loading="lazy"></figure>
           <div class="body">
             <p class="act">Prologue · Act I</p>
@@ -157,104 +217,85 @@
     </div>
   </section>
 
-  <section class="alt" aria-labelledby="features-title">
+  <!-- what the notebook holds: index cards on linen -->
+  <section class="chapter linen" data-tone="paper" aria-labelledby="notes-title">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>The journey</p>
-      <h2 id="features-title" data-reveal>What's in the cup</h2>
-      <p class="muted" data-reveal>The full game: a prologue and six acts, from a rain-soaked village to the place where all maps begin.</p>
-      <ul class="features">
-        <li data-reveal><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 27 C 9 20, 14 24, 19 17 S 27 9, 30 6"/><path d="M4 31 h26"/><circle cx="24" cy="12" r="1.5"/></svg><strong>A world that forgets</strong>Roads that end in rock, towns that slip off the map, signposts scratched blank. Thirty-four rooms, every one built for the game.</li>
-        <li data-reveal style="--d:.08s"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M7 5 h17 l4 4 v20 H7z"/><path d="M11 13 h12 M11 18 h12 M11 23 h8"/></svg><strong>A notebook that remembers</strong>Every name, clue and record you find is kept, even the ones the village insists never existed.</li>
-        <li data-reveal style="--d:.16s"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12"/><circle cx="17" cy="17" r="6"/><path d="M17 3 v4 M17 27 v4 M3 17 h4 M27 17 h4"/></svg><strong>Lost roads, found for a moment</strong>Survey with your mother's instrument and old routes return, for a few seconds or a few minutes. Cross before they fade.</li>
-        <li data-reveal style="--d:.24s"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 30 V12 l7 -7 7 7 v18"/><path d="M14 30 v-8 h6 v8"/><circle cx="17" cy="14" r="2"/></svg><strong>Guardians that still obey</strong>Light combat and boss fights against the machines and things still keeping centuries-old orders.</li>
-        <li data-reveal style="--d:.32s"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4 v8 M17 12 L7 22 M17 12 l10 10 M17 12 v18"/><circle cx="7" cy="24" r="3"/><circle cx="27" cy="24" r="3"/><circle cx="17" cy="30" r="2.5"/></svg><strong>Choices that are remembered</strong>Who you report, who you protect and what you share change who trusts you. Three endings, and each one costs something.</li>
-        <li data-reveal style="--d:.4s"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M8 15 h18 l-2 11 q-7 3 -14 0z"/><path d="M13 11 c-2 -2 2 -4 0 -7 M18 11 c-2 -2 2 -4 0 -7 M23 11 c-2 -2 2 -4 0 -7"/></svg><strong>Brewed by one developer</strong>Built in Unreal Engine 5 by Masaala Chai Studios, a one-person studio in India.</li>
+      <p class="kicker">What's in the cup</p>
+      <h2 class="title" id="notes-title" data-split>A prologue, six acts, and <em>a lot of rain.</em></h2>
+      <ul class="field-notes">
+        <li data-reveal style="--r:-1.4deg"><i>no. 1</i><b>A world that forgets</b><span>Roads that end in rock, towns that slip off the map, signposts scratched blank. Thirty-four rooms, each one built for the game.</span></li>
+        <li data-reveal style="--r:1deg;--d:.06s"><i>no. 2</i><b>A notebook that remembers</b><span>Every name, clue and record you find is kept, even the ones the village insists never existed.</span></li>
+        <li data-reveal style="--r:-.6deg;--d:.12s"><i>no. 3</i><b>Lost roads, found for a moment</b><span>Survey with your mother's instrument and old routes come back, for a few seconds or a few minutes. Cross before they fade.</span></li>
+        <li data-reveal style="--r:1.5deg;--d:.18s"><i>no. 4</i><b>Guardians that still obey</b><span>Light combat and boss fights against machines, and other things, still keeping centuries-old orders.</span></li>
+        <li data-reveal style="--r:-1.1deg;--d:.24s"><i>no. 5</i><b>Choices that are remembered</b><span>Who you report, who you protect and what you share change who trusts you. Three endings, and each one costs something.</span></li>
+        <li data-reveal style="--r:.8deg;--d:.3s"><i>no. 6</i><b>Brewed by one developer</b><span>Built in Unreal Engine 5 by Masaala Chai Studios, a one-person studio in India.</span></li>
       </ul>
     </div>
   </section>
 
-  <section aria-labelledby="shots-title">
-    <div class="wrap carousel" data-gallery>
-      <div class="section-head">
-        <div>
-          <p class="eyebrow" data-reveal>Screenshots</p>
-          <h2 id="shots-title" data-reveal style="margin:0">Steeped in Orthea</h2>
-        </div>
-        <div class="nav-btns">
-          <button type="button" data-prev aria-label="Previous screenshots"><svg viewBox="0 0 24 24"><path d="M15 5 l-7 7 7 7"/></svg></button>
-          <button type="button" data-next aria-label="Next screenshots"><svg viewBox="0 0 24 24"><path d="M9 5 l7 7 -7 7"/></svg></button>
-        </div>
+  <!-- a contact sheet, pulled sideways as you scroll -->
+  <section class="reel" data-tone="cinema" data-progress="pin" data-scene="reel" aria-labelledby="reel-title">
+    <div class="pin">
+      <div class="reel-head">
+        <p class="kicker">Contact sheet</p>
+        <h2 class="title" id="reel-title" data-split>Steeped in <em>Orthea</em></h2>
       </div>
-      <ul>
-        <li><figure style="margin:0;position:relative"><a href="../assets/img/shot_01_village_night.jpg" data-full="../assets/img/shot_01_village_night.jpg" data-caption="Greywick at night"><img src="../assets/img/thumb_01_village_night.jpg" alt="Greywick's street at night, lit windows in the rain" width="720" height="405" loading="lazy"><figcaption>Greywick at night</figcaption></a></figure></li>
-        <li><figure style="margin:0;position:relative"><a href="../assets/img/shot_03_the_inn.jpg" data-full="../assets/img/shot_03_the_inn.jpg" data-caption="The inn at Greywick"><img src="../assets/img/thumb_03_the_inn.jpg" alt="The inn's crowded taproom by firelight" width="720" height="405" loading="lazy"><figcaption>The inn at Greywick</figcaption></a></figure></li>
-        <li><figure style="margin:0;position:relative"><a href="../assets/img/shot_04_vault_door.jpg" data-full="../assets/img/shot_04_vault_door.jpg" data-caption="The vault door"><img src="../assets/img/thumb_04_vault_door.jpg" alt="The Wayfarer before a glowing vault door under the village" width="720" height="405" loading="lazy"><figcaption>The vault door</figcaption></a></figure></li>
-        <li><figure style="margin:0;position:relative"><a href="../assets/img/shot_05_the_warden.jpg" data-full="../assets/img/shot_05_the_warden.jpg" data-caption="The Gate Warden"><img src="../assets/img/thumb_05_the_warden.jpg" alt="The Gate Warden, a towering machine, in the buried station" width="720" height="405" loading="lazy"><figcaption>The Gate Warden</figcaption></a></figure></li>
-        <li><figure style="margin:0;position:relative"><a href="../assets/img/shot_07_the_crossing.jpg" data-full="../assets/img/shot_07_the_crossing.jpg" data-caption="The crossing at Bellwether"><img src="../assets/img/thumb_07_the_crossing.jpg" alt="A glowing bridge that remembers itself, at night" width="720" height="405" loading="lazy"><figcaption>The crossing at Bellwether</figcaption></a></figure></li>
-        <li><figure style="margin:0;position:relative"><a href="../assets/img/region_furnace.jpg" data-full="../assets/img/region_furnace.jpg" data-caption="The Furnace"><img src="../assets/img/region_furnace.jpg" alt="Two great furnaces glowing in a brick hall" width="1075" height="604" loading="lazy"><figcaption>The Furnace</figcaption></a></figure></li>
-        <li><figure style="margin:0;position:relative"><a href="../assets/img/region_pale.jpg" data-full="../assets/img/region_pale.jpg" data-caption="The Pale Registry"><img src="../assets/img/region_pale.jpg" alt="Towering shelves of erased records" width="1200" height="675" loading="lazy"><figcaption>The Pale Registry</figcaption></a></figure></li>
-        <li><figure style="margin:0;position:relative"><a href="../assets/img/art_meeting_stone.jpg" data-full="../assets/img/art_meeting_stone.jpg" data-caption="The Meeting Stone"><img src="../assets/img/thumb_art_meeting_stone.jpg" alt="A lone tree over golden grass at the Meeting Stone" width="720" height="405" loading="lazy"><figcaption>The Meeting Stone</figcaption></a></figure></li>
-        <li><figure style="margin:0;position:relative"><a href="../assets/img/region_origin.jpg" data-full="../assets/img/region_origin.jpg" data-caption="The Origin"><img src="../assets/img/region_origin.jpg" alt="Broken rock and a glowing road at night" width="1200" height="675" loading="lazy"><figcaption>The Origin</figcaption></a></figure></li>
-        <li><figure style="margin:0;position:relative"><a href="../assets/img/art_expanse_shore.jpg" data-full="../assets/img/art_expanse_shore.jpg" data-caption="The Unmapped Shore"><img src="../assets/img/thumb_art_expanse_shore.jpg" alt="A misty shore with a ghostly ship offshore" width="720" height="405" loading="lazy"><figcaption>The Unmapped Shore</figcaption></a></figure></li>
-      </ul>
+      <div class="film" data-gallery>
+        <a href="../assets/img/shot_01_village_night.jpg" data-full="../assets/img/shot_01_village_night.jpg" data-caption="Greywick at night" data-cursor="Look"><img src="../assets/img/thumb_01_village_night.jpg" alt="Greywick's street at night, lit windows in the rain" width="720" height="405" loading="lazy"><span>Greywick at night</span></a>
+        <a href="../assets/img/shot_03_the_inn.jpg" data-full="../assets/img/shot_03_the_inn.jpg" data-caption="The inn at Greywick" data-cursor="Look"><img src="../assets/img/thumb_03_the_inn.jpg" alt="The inn's crowded taproom by firelight" width="720" height="405" loading="lazy"><span>the inn</span></a>
+        <a href="../assets/img/shot_02_neris_house.jpg" data-full="../assets/img/shot_02_neris_house.jpg" data-caption="Neri's house" data-cursor="Look"><img src="../assets/img/thumb_02_neris_house.jpg" alt="Neri's house: two beds by the fire" width="720" height="405" loading="lazy"><span>Neri's house</span></a>
+        <a href="../assets/img/shot_04_vault_door.jpg" data-full="../assets/img/shot_04_vault_door.jpg" data-caption="The vault door" data-cursor="Look"><img src="../assets/img/thumb_04_vault_door.jpg" alt="The Wayfarer before a glowing vault door under the village" width="720" height="405" loading="lazy"><span>the vault door</span></a>
+        <a href="../assets/img/shot_06_buried_station.jpg" data-full="../assets/img/shot_06_buried_station.jpg" data-caption="The buried station" data-cursor="Look"><img src="../assets/img/thumb_06_buried_station.jpg" alt="The buried survey station" width="720" height="405" loading="lazy"><span>the buried station</span></a>
+        <a href="../assets/img/shot_05_the_warden.jpg" data-full="../assets/img/shot_05_the_warden.jpg" data-caption="The Gate Warden" data-cursor="Look"><img src="../assets/img/thumb_05_the_warden.jpg" alt="The Gate Warden, a towering machine, in the buried station" width="720" height="405" loading="lazy"><span>the Gate Warden</span></a>
+        <a href="../assets/img/shot_07_the_crossing.jpg" data-full="../assets/img/shot_07_the_crossing.jpg" data-caption="The crossing at Bellwether" data-cursor="Look"><img src="../assets/img/thumb_07_the_crossing.jpg" alt="A glowing bridge that remembers itself, at night" width="720" height="405" loading="lazy"><span>the crossing at Bellwether</span></a>
+        <a href="../assets/img/region_furnace.jpg" data-full="../assets/img/region_furnace.jpg" data-caption="The Furnace" data-cursor="Look"><img src="../assets/img/region_furnace.jpg" alt="Two great furnaces glowing in a brick hall" width="1075" height="604" loading="lazy"><span>the Furnace</span></a>
+        <a href="../assets/img/region_pale.jpg" data-full="../assets/img/region_pale.jpg" data-caption="The Pale Registry" data-cursor="Look"><img src="../assets/img/region_pale.jpg" alt="Towering shelves of erased records" width="1200" height="675" loading="lazy"><span>the Pale Registry</span></a>
+        <a href="../assets/img/art_meeting_stone.jpg" data-full="../assets/img/art_meeting_stone.jpg" data-caption="The Meeting Stone" data-cursor="Look"><img src="../assets/img/thumb_art_meeting_stone.jpg" alt="A lone tree over golden grass at the Meeting Stone" width="720" height="405" loading="lazy"><span>the Meeting Stone</span></a>
+        <a href="../assets/img/art_expanse_shore.jpg" data-full="../assets/img/art_expanse_shore.jpg" data-caption="The Unmapped Shore" data-cursor="Look"><img src="../assets/img/thumb_art_expanse_shore.jpg" alt="A misty shore with a ghostly ship offshore" width="720" height="405" loading="lazy"><span>the unmapped shore</span></a>
+        <a href="../assets/img/region_origin.jpg" data-full="../assets/img/region_origin.jpg" data-caption="The Origin" data-cursor="Look"><img src="../assets/img/region_origin.jpg" alt="Broken rock and a glowing road at night" width="1200" height="675" loading="lazy"><span>the Origin</span></a>
+      </div>
     </div>
   </section>
 
-  <section class="alt" aria-labelledby="prologue-title">
-    <div class="wrap split flip">
-      <div class="prose">
-        <p class="eyebrow" data-reveal>Free, from 4 December 2026</p>
-        <h2 id="prologue-title" data-reveal>Taste the Prologue</h2>
-        <ul class="ticks" data-reveal>
-          <li>Explore Greywick: a rain-soaked village, a crowded inn, a cottage full of quiet evidence</li>
-          <li>Read the clues the village refuses to see</li>
-          <li>Descend into a forgotten survey station and its vault</li>
-          <li>Face the Gate Warden, a machine still obeying a centuries-old order</li>
-          <li>About 10 to 15 minutes of play</li>
-        </ul>
-        <div class="actions" data-reveal><a class="btn primary" href="https://masaala-chai-studio.itch.io/the-last-atlas">Get it on itch.io <small>· free</small></a></div>
-      </div>
-      <dl class="facts" data-reveal>
-        <div><dt>Platform</dt><dd>Windows 10 / 11, 64-bit</dd></div>
-        <div><dt>Graphics</dt><dd>DirectX 12 card. Tested on an RTX 2060 laptop (High)</dd></div>
-        <div><dt>Memory</dt><dd>16 GB RAM (tested)</dd></div>
-        <div><dt>Download</dt><dd>About 4.1 GB</dd></div>
-        <div><dt>Controls</dt><dd>Keyboard and mouse, or a gamepad. Every key can be rebound</dd></div>
-        <div><dt>Language</dt><dd>English</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section aria-labelledby="support-title">
+  <!-- a ticket for the prologue -->
+  <section class="chapter" id="prologue" data-tone="night" aria-labelledby="prologue-title">
     <div class="wrap">
-      <div class="pour" data-reveal>
-        <button class="pour-cup" type="button" aria-label="Pour a chai">
-          <svg viewBox="0 -60 200 310" aria-hidden="true">
-            <defs>
-              <linearGradient id="clay2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3a1d"/><stop offset=".35" stop-color="#b8653a"/><stop offset=".6" stop-color="#c9774a"/><stop offset="1" stop-color="#6e3318"/></linearGradient>
-              <radialGradient id="chaiTop2" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d9ac7a"/><stop offset="1" stop-color="#a87045"/></radialGradient>
-              <clipPath id="mouth2"><ellipse cx="100" cy="100" rx="70" ry="10.5"/></clipPath>
-              <filter id="steamBlur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
-            </defs>
-            <rect class="stream" x="96" y="-60" width="8" height="160" rx="4" fill="#c58f5c"/>
-            <g class="steam" filter="url(#steamBlur2)"><path d="M78 86 C 58 64, 98 52, 80 30 S 92 6, 86 -2"/><path d="M102 86 C 120 66, 88 50, 106 28 S 98 4, 104 -4"/><path d="M124 88 C 140 70, 116 56, 130 38 S 122 14, 128 6"/></g>
-            <ellipse cx="100" cy="98" rx="80" ry="15" fill="#5c2a12"/>
-            <g clip-path="url(#mouth2)"><ellipse class="surface" cx="100" cy="100" rx="72" ry="11" fill="url(#chaiTop2)"/></g>
-            <path d="M20 98 L180 98 L162 228 Q100 244 38 228 Z" fill="url(#clay2)"/>
-            <path d="M20 98 L180 98 L176 120 Q100 134 24 120 Z" fill="#000" opacity=".12"/>
-            <ellipse cx="100" cy="98" rx="80" ry="15" fill="none" stroke="#e39a6b" stroke-width="3" opacity=".85"/>
-            <text x="100" y="186" text-anchor="middle" transform="rotate(-3 100 186)" style="font:600 30px var(--hand);fill:#f6dcbc;opacity:.88">pour me</text>
-          </svg>
-        </button>
-        <div>
-          <p class="eyebrow">Help finish the journey</p>
-          <h2 id="support-title">Pour a chai for The Last Atlas</h2>
-          <p class="muted">The Last Atlas is made without a publisher. If you enjoy the Prologue, the Ko-fi fundraiser goes into getting the full game to players, including the fee to bring it to Steam. Tap the cup first: this one's on the house.</p>
-          <p class="count" aria-live="polite"></p>
-          <div class="actions" style="margin-top:14px">
-            <a class="btn primary kofi-cta" href="https://ko-fi.com/masaalachai">Support on Ko-fi</a>
+      <div class="ticket" data-reveal>
+        <div class="main tan">
+          <p class="kicker">Admit one · free</p>
+          <h2 id="prologue-title">The Prologue</h2>
+          <ul>
+            <li>Walk Greywick: a rain-soaked village, a crowded inn, a cottage full of quiet evidence</li>
+            <li>Read the clues the village refuses to see</li>
+            <li>Go down into a forgotten survey station and its vault</li>
+            <li>Face the Gate Warden, a machine still obeying a centuries-old order</li>
+            <li>About 10 to 15 minutes of play</li>
+          </ul>
+          <dl class="specs">
+            <div><dt>Platform</dt><dd>Windows 10 / 11, 64-bit</dd></div>
+            <div><dt>Graphics</dt><dd>DirectX 12 card. Tested on an RTX 2060 laptop (High)</dd></div>
+            <div><dt>Memory</dt><dd>16 GB RAM (tested)</dd></div>
+            <div><dt>Download</dt><dd>About 4.1 GB</dd></div>
+            <div><dt>Controls</dt><dd>Keyboard and mouse, or a gamepad. Every key can be rebound</dd></div>
+            <div><dt>Language</dt><dd>English</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn fill" href="https://masaala-chai-studio.itch.io/the-last-atlas">Get it on itch.io <small>· free</small></a>
             <a class="btn" href="../press/">Press kit</a>
           </div>
+        </div>
+        <div class="stub kraft">
+          <div><span>Opens</span><b>4</b><span>December 2026</span><span style="display:block;margin-top:14px;font:400 1.4rem/1 var(--hand);letter-spacing:0;text-transform:none">itch.io · free</span></div>
+        </div>
+      </div>
+      <div class="split" style="margin-top:110px">
+        <div>
+          <p class="kicker">Help finish the journey</p>
+          <h2 class="title" data-split>Pour a chai for <em>The Last Atlas</em></h2>
+        </div>
+        <div>
+          <p>It's made without a publisher. If you enjoy the Prologue, the Ko-fi fundraiser goes into getting the full game to players, including the fee to bring it to Steam.</p>
+          <div class="actions"><a class="btn fill" href="https://ko-fi.com/masaalachai">Support on Ko-fi <svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </div>
       </div>
     </div>
@@ -265,16 +306,20 @@
   <button type="button" class="close" aria-label="Close">×</button>
   <button type="button" class="prev" aria-label="Previous">‹</button>
   <button type="button" class="next" aria-label="Next">›</button>
-  <img src="" alt="">
+  <img alt="">
   <p></p>
 </dialog>
 
 <footer class="site-foot">
   <div class="wrap">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><defs><path id="sealPath" d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"/></defs><text style="font:600 9px var(--sans);fill:currentColor"><textPath href="#sealPath" textLength="298" lengthAdjust="spacing">MASAALA CHAI STUDIOS · SERVED HOT · INDIA · </textPath></text></svg>
+      <svg class="cup" viewBox="0 -10 200 260"><use href="#kulhad"/></svg>
+    </div>
     <div>
       <p class="sign">Thank you for being here early.</p>
       <p>© 2026 Masaala Chai Studios. The Last Atlas is made in Unreal Engine 5. Unreal Engine is a trademark of Epic Games, Inc.</p>
-      <p>Contact: <a href="mailto:" data-email data-user="chaitanyakishore3005" data-domain="gmail.com">chaitanyakishore3005 [at] gmail.com</a></p>
+      <p>Write to us: <a href="mailto:" data-email data-user="chaitanyakishore3005" data-domain="gmail.com">chaitanyakishore3005 [at] gmail.com</a></p>
     </div>
     <nav aria-label="Footer">
       <ul>
