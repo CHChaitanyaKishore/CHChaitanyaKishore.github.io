@@ -381,6 +381,8 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
     });
   });
+  // (the sale's price goes by itself when the sale ends)
+  $$('[data-until]').forEach(function (e) { if (Date.now() > Date.parse(e.dataset.until)) e.textContent = e.dataset.after || ''; });
   $$('[data-email]').forEach(function (a) { var addr = a.dataset.user + '@' + a.dataset.domain; a.href = 'mailto:' + addr; if (!a.dataset.keep) a.textContent = addr; });
 
   // ---------- the Atlas of Orthea, drawn from the game's own chart ----------
