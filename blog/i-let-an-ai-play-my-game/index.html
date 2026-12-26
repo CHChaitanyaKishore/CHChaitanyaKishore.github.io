@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-page="blog" class="press-page blog-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I let an AI play my game. The first thing it learned was to cheat · Masaala Chai Studios</title>
+<meta name="description" content="It lost 40 fights out of 40, found a cheat, then won 40 out of 40. How a small neural network learned to play The Last Atlas for its trailer.">
+<meta name="theme-color" content="#efe4cb">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/ebgaramond.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>(function(h){try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(sessionStorage.getItem('veil')==='1'){sessionStorage.removeItem('veil');if(!r)h.classList.add('from-veil');}}catch(e){}h.classList.add('js');})(document.documentElement);</script>
+<noscript><style>[data-reveal],[data-wipe]{opacity:1;transform:none;clip-path:none}</style></noscript>
+<script src="../../assets/js/site.js" defer></script>
+<!-- seo -->
+<link rel="canonical" href="https://masaalachaistudios.me/blog/i-let-an-ai-play-my-game/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Masaala Chai Studios">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="I let an AI play my game. The first thing it learned was to cheat">
+<meta property="og:description" content="It lost 40 fights out of 40, found a cheat, then won 40 out of 40. How a small neural network learned to play The Last Atlas for its trailer.">
+<meta property="og:url" content="https://masaalachaistudios.me/blog/i-let-an-ai-play-my-game/">
+<meta property="og:image" content="https://masaalachaistudios.me/assets/img/blog_ai_og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The same boss fight before training, 0 of 40 won, and after, 40 of 40 won">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="I let an AI play my game. The first thing it learned was to cheat">
+<meta name="twitter:description" content="It lost 40 fights out of 40, found a cheat, then won 40 out of 40. How a small neural network learned to play The Last Atlas for its trailer.">
+<meta name="twitter:image" content="https://masaalachaistudios.me/assets/img/blog_ai_og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://masaalachaistudios.me/#studio", "name": "Masaala Chai Studios", "url": "https://masaalachaistudios.me/", "logo": "https://masaalachaistudios.me/assets/img/avatar_256.png", "image": "https://masaalachaistudios.me/assets/img/avatar_256.png", "description": "A small independent game studio from India, making The Last Atlas.", "sameAs": ["https://www.youtube.com/@masaalachaistudios", "https://masaala-chai-studio.itch.io", "https://ko-fi.com/masaalachai"], "address": {"@type": "PostalAddress", "addressCountry": "IN"}}, {"@type": "BlogPosting", "headline": "I let an AI play my game. The first thing it learned was to cheat", "description": "How a small neural network learned to play The Last Atlas for its trailer: reward shaping, a cheat, and three mistakes.", "image": ["https://masaalachaistudios.me/assets/img/blog_ai_cover.jpg"], "datePublished": "2026-12-26", "inLanguage": "en", "author": {"@id": "https://masaalachaistudios.me/#studio"}, "publisher": {"@id": "https://masaalachaistudios.me/#studio"}, "isPartOf": {"@id": "https://masaalachaistudios.me/blog/#blog"}, "mainEntityOfPage": "https://masaalachaistudios.me/blog/i-let-an-ai-play-my-game/", "about": {"@id": "https://masaalachaistudios.me/the-last-atlas/#game"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masaala Chai Studios", "item": "https://masaalachaistudios.me/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://masaalachaistudios.me/blog/"}, {"@type": "ListItem", "position": 3, "name": "I let an AI play my game", "item": "https://masaalachaistudios.me/blog/i-let-an-ai-play-my-game/"}]}]}</script>
+<!-- /seo -->
+</head>
+<body data-root="../../" data-sound="wind:0.22">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    <filter id="steamBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <linearGradient id="clayG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3a1d"/><stop offset=".35" stop-color="#b8653a"/><stop offset=".6" stop-color="#c9774a"/><stop offset="1" stop-color="#6e3318"/></linearGradient>
+    <radialGradient id="chaiTop" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#dcb07e"/><stop offset="1" stop-color="#a87045"/></radialGradient>
+    <symbol id="kulhad" viewBox="0 0 200 250">
+      <g class="steam" transform="translate(0 6)" filter="url(#steamBlur)"><path d="M78 86 C 58 64, 98 52, 80 30 S 92 6, 86 -2"/><path d="M102 86 C 120 66, 88 50, 106 28 S 98 4, 104 -4"/><path d="M124 88 C 140 70, 116 56, 130 38 S 122 14, 128 6"/></g>
+      <ellipse cx="100" cy="98" rx="80" ry="15" fill="#5c2a12"/>
+      <path d="M20 98 L180 98 L162 228 Q100 244 38 228 Z" fill="url(#clayG)"/>
+      <path d="M20 98 L180 98 L176 120 Q100 134 24 120 Z" fill="#000" opacity=".12"/>
+      <ellipse cx="100" cy="100" rx="70" ry="10.5" fill="url(#chaiTop)"/>
+      <ellipse cx="100" cy="98" rx="80" ry="15" fill="none" stroke="#e39a6b" stroke-width="3" opacity=".85"/>
+      <text x="100" y="178" text-anchor="middle" transform="rotate(-3 100 178)" style="font:600 31px var(--hand);fill:#f6dcbc;opacity:.88">masaala</text>
+      <text x="100" y="206" text-anchor="middle" transform="rotate(-3 100 206)" style="font:600 27px var(--hand);fill:#f6dcbc;opacity:.88">chai</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="veil" aria-hidden="true"><i></i><i></i><i><svg viewBox="0 -10 200 260"><use href="#kulhad"/></svg></i></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Masaala Chai Studios, home">
+      <img src="../../assets/img/avatar_96.png" alt="" width="44" height="44">
+      <span><b>Masaala Chai Studios</b><i>games, brewed slowly</i></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="../../the-last-atlas/">The Last Atlas<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 22 2, 40 9, 60 5 S 88 3, 98 6"/></svg></a></li>
+        <li><a href="../../blog/" aria-current="page">Blog<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 22 8, 42 2, 62 6 S 88 6, 98 4"/></svg></a></li>
+        <li><a href="../../press/">Press kit<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 20 8, 44 2, 62 6 S 86 7, 98 4"/></svg></a></li>
+        <li><a href="https://ko-fi.com/masaalachai">Support<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 26 3, 46 8, 66 5 S 90 4, 98 6"/></svg></a></li>
+        <li><button class="sound-btn" type="button" aria-pressed="false" aria-label="Turn the sound on" data-cursor="Sound"><svg class="bars" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="2.6" height="14" rx="1.2"/><rect x="6.6" y="3" width="2.6" height="14" rx="1.2"/><rect x="11.2" y="3" width="2.6" height="14" rx="1.2"/><rect x="15.8" y="3" width="2.6" height="14" rx="1.2"/></svg></button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="post">
+    <header>
+      <p class="kicker"><a href="../">Blog</a> · <time datetime="2026-12-26">26 December 2026</time></p>
+      <h1>I let an AI play my game. The first thing it learned was to cheat</h1>
+      <p class="lead">It lost 40 fights out of 40, found a cheat, then won 40 out of 40. How a small neural network learned to play The Last Atlas for its trailer.</p>
+    </header>
+    <img class="cover" src="../../assets/img/blog_ai_cover.jpg" width="1280" height="720" alt="The Gate Warden fight, before training (0 of 40 won) and after (40 of 40 won)">
+    <div class="prose">
+      <p>I needed a trailer for The Last Atlas. The usual way is to script it: run here, jump there, press record. I wanted footage of something really playing, so I trained a small neural network to do it.</p>
+      <p>It doesn't look at the picture. It gets 899 numbers: the ground around the Wayfarer (the courier you play), the nearest dangers, what the boss is doing. Fifteen to twenty times a second it decides which keys to hold: left, right, jump, strike, sidestep or survey. They're the same keys you'd use. It earns points when things go well, loses them when they don't, and tries again.</p>
+      <h2>Before training, it lost everything</h2>
+      <figure><video src="../../assets/video/blog_ai_untrained.mp4" poster="../../assets/img/blog_ai_untrained.jpg" width="960" height="540" autoplay muted loop playsinline controls preload="metadata" aria-label="Before training: random keys against the Gate Warden"></video><figcaption>Before training: random keys against the Gate Warden</figcaption></figure>
+      <p>At the start it presses keys at random. I gave it 40 fights against the Gate Warden, the first boss. It lost all 40.</p>
+      <figure><img src="../../assets/img/blog_ai_chart.png" width="1200" height="640" loading="lazy" alt="Line chart: the share of its last 60 practice fights the network won. Nothing for the first two minutes of training, half after 7 minutes, all 60 after 16 minutes."></figure>
+      <p>Two minutes into training it had won a couple of practice fights. After seven it was winning half. After sixteen it won 60 in a row. All of this ran on my laptop, because the game can run without drawing anything, much faster than real time.</p>
+      <h2>Then there was the road</h2>
+      <p>The very first thing I trained it on was easier: Greywick Road, the opening stretch of the game. No boss, just rocks, a thorn pit and a few drifting creatures. I paid it for moving forward, and paid it extra for arriving early.</p>
+      <figure><video src="../../assets/video/blog_ai_cheat.mp4" poster="../../assets/img/blog_ai_cheat.jpg" width="960" height="540" autoplay muted loop playsinline controls preload="metadata" aria-label="The cheat: 28 dashes in under 17 seconds"></video><figcaption>The cheat: 28 dashes in under 17 seconds</figcaption></figure>
+      <p>It dashed. Everywhere, all the time. This run lasts under 17 seconds, and in it the Wayfarer dashes 28 times and swings a staff at nothing 7 times.</p>
+      <p>I had put a price on dashing. It was too cheap. Every dash got it there a little sooner, and arriving sooner paid more than the dash cost. So it wasn't broken. It was doing exactly what I'd paid it to do, and it was awful to watch.</p>
+      <h2>So I raised the price of looking silly</h2>
+      <p>Dashing became five times as expensive. Swinging at nothing, three times. The bonus for being early dropped to a third.</p>
+      <p>To see what the style rules really do, I also trained one with none of them. Over 64 runs each, both made it down the road every time:</p>
+      <ul><li><strong>Without style rules:</strong> 14 seconds, 34 dashes, and the stick moved four times a second.</li><li><strong>With them:</strong> 19 seconds, 8 dashes, and the stick moved about once in the whole run.</li></ul>
+      <p>The second one is five seconds slower, and it's the one you'd want to watch.</p>
+      <h2>Three other things I got wrong</h2>
+      <p><strong>I always took its favourite key.</strong> It walked up to the first wall and stood there. At any moment it was only about 40% sure it should jump, so jumping never came first and it never jumped. Letting it gamble a little fixed that.</p>
+      <p><strong>I trusted a small test.</strong> For the Lost Mile, a later boss, I kept the network that did best in 16 test fights. In 48 new ones it won 21. The last network from the same training won 44.</p>
+      <p><strong>The same run didn't come out the same twice.</strong> I'd find a great fight, play it again for the camera, and it would go differently. The chips of stone and the blinking eyes were drawing from the same random numbers as the fight itself. Now the decoration has its own.</p>
+      <h2>Now</h2>
+      <figure><video src="../../assets/video/blog_ai_trained.mp4" poster="../../assets/img/blog_ai_trained.jpg" width="960" height="540" autoplay muted loop playsinline controls preload="metadata" aria-label="After training: the same fight, won without being hit"></video><figcaption>After training: the same fight, won without being hit</figcaption></figure>
+      <p>Forty new fights against the Gate Warden, forty wins. The action in the trailer is all played by networks like this one, each trained on its own part of the game. Some of them also found their way through rooms they had never seen.</p>
+      <figure class="yt"><iframe src="https://www.youtube-nocookie.com/embed/dF6LOcqSgUk" title="The Last Atlas full game trailer" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption>The trailer: 52 seconds, played by the networks</figcaption></figure>
+      <p>None of this is inside the game you download. I only used it for filming.</p>
+      <h2>Your turn</h2>
+      <p>The Last Atlas is a 2.5D mystery about a girl whose whole village swears her brother never existed. The Prologue is free and takes about 15 minutes, and the Gate Warden is in it. You'll probably do better than 0 out of 40.</p>
+      <p>The full game comes out on 27 December: six acts, three endings, about two hours. It's $5 until 5 January, then $10.</p>
+      <p>I'm one developer in India, and this is my first game. AI tools also helped with parts of the code, graphics and text, as the game's page says. If you want to know more about the training, ask in the comments on <a href="https://masaala-chai-studio.itch.io/the-last-atlas">the itch.io page</a> or write to us below.</p>
+      <div class="actions">
+        <a class="btn fill" href="https://masaala-chai-studio.itch.io/the-last-atlas">Play the free Prologue</a>
+        <a class="btn" href="../../the-last-atlas/">See the game</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><defs><path id="sealPath" d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"/></defs><text style="font:600 9px var(--sans);fill:currentColor"><textPath href="#sealPath" textLength="298" lengthAdjust="spacing">MASAALA CHAI STUDIOS · SERVED HOT · INDIA · </textPath></text></svg>
+      <svg class="cup" viewBox="0 -10 200 260"><use href="#kulhad"/></svg>
+    </div>
+    <div>
+      <p class="sign">Thank you for reading.</p>
+      <p>© 2026 Masaala Chai Studios. The Last Atlas is made in Unreal Engine 5. Unreal Engine is a trademark of Epic Games, Inc.</p>
+      <p>Write to us: <a href="mailto:" data-email data-user="chaitanyakishore3005" data-domain="gmail.com">chaitanyakishore3005 [at] gmail.com</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="../../">Studio</a></li>
+        <li><a href="../../the-last-atlas/">The Last Atlas</a></li>
+        <li><a href="../../blog/">Blog</a></li>
+        <li><a href="https://www.youtube.com/@masaalachaistudios">YouTube</a></li>
+        <li><a href="https://masaala-chai-studio.itch.io">itch.io</a></li>
+        <li><a href="https://ko-fi.com/masaalachai">Ko-fi</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

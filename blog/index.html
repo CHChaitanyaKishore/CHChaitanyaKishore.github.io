@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-page="blog" class="press-page blog-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · Masaala Chai Studios</title>
+<meta name="description" content="Notes from the making of The Last Atlas: how it is built, what went wrong and what we learned.">
+<meta name="theme-color" content="#efe4cb">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/ebgaramond.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(h){try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(sessionStorage.getItem('veil')==='1'){sessionStorage.removeItem('veil');if(!r)h.classList.add('from-veil');}}catch(e){}h.classList.add('js');})(document.documentElement);</script>
+<noscript><style>[data-reveal],[data-wipe]{opacity:1;transform:none;clip-path:none}</style></noscript>
+<script src="../assets/js/site.js" defer></script>
+<!-- seo -->
+<link rel="canonical" href="https://masaalachaistudios.me/blog/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="Masaala Chai Studios">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Notes from the making of The Last Atlas">
+<meta property="og:description" content="Notes from the making of The Last Atlas: how it is built, what went wrong and what we learned.">
+<meta property="og:url" content="https://masaalachaistudios.me/blog/">
+<meta property="og:image" content="https://masaalachaistudios.me/assets/img/og_full_prelaunch.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Who erased him? A child's drawing of a girl and a boy whose face is scratched out">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Notes from the making of The Last Atlas">
+<meta name="twitter:description" content="Notes from the making of The Last Atlas: how it is built, what went wrong and what we learned.">
+<meta name="twitter:image" content="https://masaalachaistudios.me/assets/img/og_full_prelaunch.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://masaalachaistudios.me/#studio", "name": "Masaala Chai Studios", "url": "https://masaalachaistudios.me/", "logo": "https://masaalachaistudios.me/assets/img/avatar_256.png", "image": "https://masaalachaistudios.me/assets/img/avatar_256.png", "description": "A small independent game studio from India, making The Last Atlas.", "sameAs": ["https://www.youtube.com/@masaalachaistudios", "https://masaala-chai-studio.itch.io", "https://ko-fi.com/masaalachai"], "address": {"@type": "PostalAddress", "addressCountry": "IN"}}, {"@type": "Blog", "@id": "https://masaalachaistudios.me/blog/#blog", "name": "Masaala Chai Studios blog", "url": "https://masaalachaistudios.me/blog/", "publisher": {"@id": "https://masaalachaistudios.me/#studio"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masaala Chai Studios", "item": "https://masaalachaistudios.me/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://masaalachaistudios.me/blog/"}]}]}</script>
+<!-- /seo -->
+</head>
+<body data-root="../" data-sound="wind:0.22">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    <filter id="steamBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <linearGradient id="clayG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3a1d"/><stop offset=".35" stop-color="#b8653a"/><stop offset=".6" stop-color="#c9774a"/><stop offset="1" stop-color="#6e3318"/></linearGradient>
+    <radialGradient id="chaiTop" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#dcb07e"/><stop offset="1" stop-color="#a87045"/></radialGradient>
+    <symbol id="kulhad" viewBox="0 0 200 250">
+      <g class="steam" transform="translate(0 6)" filter="url(#steamBlur)"><path d="M78 86 C 58 64, 98 52, 80 30 S 92 6, 86 -2"/><path d="M102 86 C 120 66, 88 50, 106 28 S 98 4, 104 -4"/><path d="M124 88 C 140 70, 116 56, 130 38 S 122 14, 128 6"/></g>
+      <ellipse cx="100" cy="98" rx="80" ry="15" fill="#5c2a12"/>
+      <path d="M20 98 L180 98 L162 228 Q100 244 38 228 Z" fill="url(#clayG)"/>
+      <path d="M20 98 L180 98 L176 120 Q100 134 24 120 Z" fill="#000" opacity=".12"/>
+      <ellipse cx="100" cy="100" rx="70" ry="10.5" fill="url(#chaiTop)"/>
+      <ellipse cx="100" cy="98" rx="80" ry="15" fill="none" stroke="#e39a6b" stroke-width="3" opacity=".85"/>
+      <text x="100" y="178" text-anchor="middle" transform="rotate(-3 100 178)" style="font:600 31px var(--hand);fill:#f6dcbc;opacity:.88">masaala</text>
+      <text x="100" y="206" text-anchor="middle" transform="rotate(-3 100 206)" style="font:600 27px var(--hand);fill:#f6dcbc;opacity:.88">chai</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="veil" aria-hidden="true"><i></i><i></i><i><svg viewBox="0 -10 200 260"><use href="#kulhad"/></svg></i></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Masaala Chai Studios, home">
+      <img src="../assets/img/avatar_96.png" alt="" width="44" height="44">
+      <span><b>Masaala Chai Studios</b><i>games, brewed slowly</i></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="../the-last-atlas/">The Last Atlas<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 22 2, 40 9, 60 5 S 88 3, 98 6"/></svg></a></li>
+        <li><a href="../blog/" aria-current="page">Blog<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 22 8, 42 2, 62 6 S 88 6, 98 4"/></svg></a></li>
+        <li><a href="../press/">Press kit<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 20 8, 44 2, 62 6 S 86 7, 98 4"/></svg></a></li>
+        <li><a href="https://ko-fi.com/masaalachai">Support<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 26 3, 46 8, 66 5 S 90 4, 98 6"/></svg></a></li>
+        <li><button class="sound-btn" type="button" aria-pressed="false" aria-label="Turn the sound on" data-cursor="Sound"><svg class="bars" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="2.6" height="14" rx="1.2"/><rect x="6.6" y="3" width="2.6" height="14" rx="1.2"/><rect x="11.2" y="3" width="2.6" height="14" rx="1.2"/><rect x="15.8" y="3" width="2.6" height="14" rx="1.2"/></svg></button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="post blog-index" aria-labelledby="blog-title">
+    <header>
+      <p class="kicker">Blog</p>
+      <h1 id="blog-title">Notes from the making of The Last Atlas</h1>
+    </header>
+    <ul class="post-list"><li><a class="post-card" href="i-let-an-ai-play-my-game/"><img src="../assets/img/blog_ai_cover.jpg" width="1280" height="720" alt=""><span><time datetime="2026-12-26">26 December 2026</time><b>I let an AI play my game. The first thing it learned was to cheat</b><i>It lost 40 fights out of 40, found a cheat, then won 40 out of 40. How a small neural network learned to play The Last Atlas for its trailer.</i></span></a></li></ul>
+    <h2>Earlier, on itch.io</h2>
+    <ul class="post-older"><li><a href="https://masaala-chai-studio.itch.io/the-last-atlas/devlog/1861843/how-do-you-prove-someone-existed-when-everyone-says-he-didnt"><time>14 December 2026</time><b>How do you prove someone existed when everyone says he didn't?</b></a></li><li><a href="https://masaala-chai-studio.itch.io/the-last-atlas/devlog/1861859/a-25d-game-whose-rules-run-without-the-engine"><time>14 December 2026</time><b>A 2.5D game whose rules run without the engine</b></a></li></ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><defs><path id="sealPath" d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"/></defs><text style="font:600 9px var(--sans);fill:currentColor"><textPath href="#sealPath" textLength="298" lengthAdjust="spacing">MASAALA CHAI STUDIOS · SERVED HOT · INDIA · </textPath></text></svg>
+      <svg class="cup" viewBox="0 -10 200 260"><use href="#kulhad"/></svg>
+    </div>
+    <div>
+      <p class="sign">Thank you for reading.</p>
+      <p>© 2026 Masaala Chai Studios. The Last Atlas is made in Unreal Engine 5. Unreal Engine is a trademark of Epic Games, Inc.</p>
+      <p>Write to us: <a href="mailto:" data-email data-user="chaitanyakishore3005" data-domain="gmail.com">chaitanyakishore3005 [at] gmail.com</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="../">Studio</a></li>
+        <li><a href="../the-last-atlas/">The Last Atlas</a></li>
+        <li><a href="../blog/">Blog</a></li>
+        <li><a href="https://www.youtube.com/@masaalachaistudios">YouTube</a></li>
+        <li><a href="https://masaala-chai-studio.itch.io">itch.io</a></li>
+        <li><a href="https://ko-fi.com/masaalachai">Ko-fi</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
