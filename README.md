@@ -4,6 +4,7 @@ The site of Masaala Chai Studios and its game, The Last Atlas: https://masaalach
 
 - `index.html`: the studio
 - `the-last-atlas/`: the game, with the trailer, the interactive Atlas of Orthea and screenshots
+- `broad-gauge/`: the next game, a train driving game, announced on 30 December 2026
 - `press/`: the press kit, with the fact sheet, descriptions and a zip of images and logos
 
 It's plain HTML, CSS and a little JavaScript, with no build step, hosted on GitHub Pages. The fonts are the game's
